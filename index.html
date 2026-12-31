@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080d1a">
+<title>Deutschland-Uhr</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;display:grid;place-items:center;
+ background:radial-gradient(circle at top,#20385f,#080d1a 70%);
+ color:#edf3ff;font-family:Arial,sans-serif;padding:20px
+}
+main{
+ width:min(100%,430px);text-align:center;padding:30px 20px;
+ border:1px solid #ffffff25;border-radius:30px;
+ background:#101d34e8;box-shadow:0 20px 70px #0009
+}
+h1{font-size:30px;margin:12px 0 5px}
+.city{color:#9eb8e6;margin-bottom:28px}
+.clock{
+ width:min(75vw,290px);aspect-ratio:1;border-radius:50%;
+ margin:auto;position:relative;
+ background:radial-gradient(circle,#1c3152,#080e1c);
+ border:3px solid #789edc;
+ box-shadow:0 0 35px #438cff35,inset 0 0 30px #0009
+}
+.number{position:absolute;font-weight:bold;color:#dce9ff;
+ transform:translate(-50%,-50%)}
+.hand{position:absolute;left:50%;bottom:50%;transform-origin:50% 100%;
+ border-radius:8px}
+.hour{height:25%;width:7px;background:white}
+.minute{height:35%;width:4px;background:#9fc5ff}
+.second{height:39%;width:2px;background:#55a5ff}
+.center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+ width:13px;height:13px;border-radius:50%;background:white}
+#time{font-size:48px;font-weight:bold;margin-top:27px;
+ font-variant-numeric:tabular-nums}
+#date{color:#b5c5e1;margin-top:8px}
+#zone{display:inline-block;margin-top:22px;padding:10px 18px;
+ border-radius:30px;background:#29466c;color:#c8dcff;font-size:12px}
+</style>
+</head>
+<body>
+<main>
+<div style="letter-spacing:4px;color:#91b8ff;font-size:12px">PRÄZISE ORTSZEIT</div>
+<h1>Deutschland-Uhr</h1>
+<div class="city">Dresden · Deutschland</div>
+<div class="clock" id="clock">
+<div id="numbers"></div>
+<div class="hand hour" id="hour"></div>
+<div class="hand minute" id="minute"></div>
+<div class="hand second" id="second"></div>
+<div class="center"></div>
+</div>
+<div id="time">--:--:--</div>
+<div id="date"></div>
+<div id="zone">DEUTSCHE ZEIT</div>
+</main>
+<script>
+for(let i=1;i<=12;i++){
+ let n=document.createElement("span");
+ n.className="number";n.textContent=i;
+ let a=(i*30-90)*Math.PI/180;
+ n.style.left=(50+40*Math.cos(a))+"%";
+ n.style.top=(50+40*Math.sin(a))+"%";
+ document.getElementById("numbers").appendChild(n);
+}
+function update(){
+ const now=new Date();
+ const parts=new Intl.DateTimeFormat("en-GB",{
+  timeZone:"Europe/Berlin",hour:"2-digit",minute:"2-digit",
+  second:"2-digit",hourCycle:"h23"
+ }).formatToParts(now);
+ const p={};parts.forEach(x=>p[x.type]=x.value);
+ const h=Number(p.hour)%24,m=Number(p.minute),s=Number(p.second);
+ document.getElementById("hour").style.transform=
+ `translateX(-50%) rotate(${h%12*30+m*.5}deg)`;
+ document.getElementById("minute").style.transform=
+ `translateX(-50%) rotate(${m*6+s*.1}deg)`;
+ document.getElementById("second").style.transform=
+ `translateX(-50%) rotate(${s*6}deg)`;
+ document.getElementById("time").textContent=
+ new Intl.DateTimeFormat("de-DE",{timeZone:"Europe/Berlin",
+ hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false}).format(now);
+ document.getElementById("date").textContent=
+ new Intl.DateTimeFormat("de-DE",{timeZone:"Europe/Berlin",
+ weekday:"long",day:"2-digit",month:"long",year:"numeric"}).format(now);
+ document.getElementById("zone").textContent=
+ new Intl.DateTimeFormat("de-DE",{timeZone:"Europe/Berlin",
+ timeZoneName:"long"}).formatToParts(now).find(x=>x.type==="timeZoneName").value.toUpperCase();
+}
+update();setInterval(update,250);
+</script>
+</body>
+</html>
