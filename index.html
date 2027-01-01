@@ -6,80 +6,344 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080d19">
 <title>Deutschland-Uhr Premium</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
 <style>
+:root{
+ --gold:#e8bd68;
+ --blue:#83baff;
+ --bg1:#203b67;
+ --bg2:#101b31;
+ --bg3:#070b13;
+ --panel:#14233e;
+ --clock-glow:#4c94ff;
+}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;padding:20px;background:radial-gradient(ellipse at 50% 0%,#203b67,#101b31 45%,#070b13);color:#f4f6ff;font-family:Arial,sans-serif;transition:background .3s}
+body{
+ margin:0;
+ min-height:100vh;
+ padding:20px;
+ color:#f4f6ff;
+ font-family:Inter,Arial,sans-serif;
+ background:radial-gradient(ellipse at 50% 0%,var(--bg1),var(--bg2) 45%,var(--bg3));
+ transition:background .4s,font-family .3s;
+}
 .app{width:min(100%,950px);margin:auto}
-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;gap:12px}
-.brand{font-size:20px;font-weight:bold}
-.brand small{display:block;color:#91a2bd;font-size:10px;letter-spacing:3px;margin-top:5px}
+header{
+ display:flex;justify-content:space-between;align-items:center;
+ margin-bottom:20px;gap:12px
+}
+.brand{font-size:20px;font-weight:800}
+.brand small{
+ display:block;color:#91a2bd;font-size:10px;
+ letter-spacing:3px;margin-top:5px
+}
 button{cursor:pointer;font:inherit}
-.premium-pill{border:1px solid #f5d58b88;border-radius:30px;padding:12px 19px;color:#ffe4a3;font-weight:800;background:linear-gradient(135deg,#59421b,#b88b38,#59421b)}
+.premium-pill{
+ border:1px solid #f5d58b88;border-radius:30px;
+ padding:12px 19px;color:#ffe4a3;font-weight:800;
+ background:linear-gradient(135deg,#59421b,#b88b38,#59421b);
+ box-shadow:0 0 25px #e8bd6820;
+ transition:.25s
+}
+.premium-pill:hover{transform:translateY(-2px);box-shadow:0 0 28px #e8bd6860}
 .nav{display:flex;gap:8px;overflow-x:auto;margin-bottom:15px}
-.nav button{white-space:nowrap;padding:12px 15px;border:1px solid #ffffff20;border-radius:12px;background:#ffffff0b;color:#c5d1e4}
-.nav button.active{background:linear-gradient(135deg,#d5a74d,#f2d48e);color:#172033;font-weight:bold}
-.panel{display:none;padding:24px;border:1px solid #ffffff18;border-radius:25px;background:linear-gradient(145deg,#172743ed,#0b1428f5);box-shadow:0 20px 70px #0005}
+.nav button{
+ white-space:nowrap;padding:12px 15px;
+ border:1px solid #ffffff20;border-radius:12px;
+ background:#ffffff0b;color:#c5d1e4;transition:.2s
+}
+.nav button:hover{background:#ffffff18}
+.nav button.active{
+ background:linear-gradient(135deg,#d5a74d,#f2d48e);
+ color:#172033;font-weight:bold
+}
+.panel{
+ display:none;padding:24px;border:1px solid #ffffff18;
+ border-radius:25px;
+ background:linear-gradient(145deg,#172743ed,#0b1428f5);
+ box-shadow:0 20px 70px #0005;
+ animation:panelIn .35s ease
+}
 .panel.active{display:block}
+@keyframes panelIn{
+ from{opacity:0;transform:translateY(8px)}
+ to{opacity:1;transform:translateY(0)}
+}
 h2{margin-top:0}
 .sub{color:#91a2bd;font-size:13px}
 .clock-card{text-align:center;padding:15px}
 .eyebrow{font-size:11px;letter-spacing:5px;color:#9bbcff}
 .city{color:#aabbd8;font-size:14px;margin:12px 0 20px}
-.clock{width:min(70vw,280px);aspect-ratio:1;margin:auto;position:relative;border-radius:50%;background:radial-gradient(circle,#243e67,#0a1428 75%);border:2px solid #86b8ff;box-shadow:0 0 35px #498cff30,inset 0 0 35px #0009}
-.tick{position:absolute;left:50%;top:0;width:2px;height:8px;margin-left:-1px;background:#7186a8;transform-origin:50% 140px}
+.clock{
+ width:min(70vw,280px);aspect-ratio:1;margin:auto;
+ position:relative;border-radius:50%;
+ background:radial-gradient(circle,#243e67,#0a1428 75%);
+ border:2px solid #86b8ff;
+ box-shadow:0 0 35px #498cff30,inset 0 0 35px #0009;
+ transition:.4s
+}
+.tick{
+ position:absolute;left:50%;top:0;width:2px;height:8px;
+ margin-left:-1px;background:#7186a8;
+ transform-origin:50% 140px
+}
 .tick.major{height:15px;width:3px;background:#e4edff}
-.number{position:absolute;transform:translate(-50%,-50%);font-size:14px;font-weight:bold}
-.hand{position:absolute;left:50%;bottom:50%;transform-origin:50% 100%;border-radius:20px}
+.number{
+ position:absolute;transform:translate(-50%,-50%);
+ font-size:14px;font-weight:bold
+}
+.hand{
+ position:absolute;left:50%;bottom:50%;
+ transform-origin:50% 100%;border-radius:20px;
+ transition:background .3s,box-shadow .3s,width .3s
+}
 .hour{width:8px;height:24%;background:#e8edf8}
 .minute{width:5px;height:34%;background:#9bc4ff}
 .second{width:2px;height:40%;background:#ff777e}
-.center{position:absolute;left:50%;top:50%;width:14px;height:14px;transform:translate(-50%,-50%);border-radius:50%;background:white;border:3px solid #75a9f7}
-.digital{font-size:clamp(43px,9vw,66px);font-weight:bold;letter-spacing:-3px;margin-top:24px;font-variant-numeric:tabular-nums}
+.center{
+ position:absolute;left:50%;top:50%;width:14px;height:14px;
+ transform:translate(-50%,-50%);border-radius:50%;
+ background:white;border:3px solid #75a9f7;z-index:5
+}
+.digital{
+ font-size:clamp(43px,9vw,66px);font-weight:800;
+ letter-spacing:-3px;margin-top:24px;
+ font-variant-numeric:tabular-nums;
+ transition:font-family .3s
+}
 .date{font-size:14px;color:#b5c5e1;margin-top:6px}
-.zone{display:inline-block;margin-top:14px;padding:9px 16px;border-radius:30px;background:#31527c;color:#d5e5ff;font-size:11px}
-.zone-box{margin:22px auto 0;max-width:370px;padding:16px;border-radius:17px;border:1px solid #d5ad5c55;background:linear-gradient(145deg,#ffffff0d,#ffffff04);text-align:left}
-.zone-box label{display:block;font-size:12px;color:#e8c879;font-weight:bold;margin-bottom:9px}
-.zone-box select{width:100%;padding:12px;border-radius:10px;background:#0b1528;color:white;border:1px solid #ffffff30}
+.zone{
+ display:inline-block;margin-top:14px;padding:9px 16px;
+ border-radius:30px;background:#31527c;color:#d5e5ff;font-size:11px
+}
+.zone-box{
+ margin:22px auto 0;max-width:370px;padding:16px;
+ border-radius:17px;border:1px solid #d5ad5c55;
+ background:linear-gradient(145deg,#ffffff0d,#ffffff04);
+ text-align:left
+}
+.zone-box label{
+ display:block;font-size:12px;color:#e8c879;
+ font-weight:bold;margin-bottom:9px
+}
+.zone-box select{
+ width:100%;padding:12px;border-radius:10px;
+ background:#0b1528;color:white;border:1px solid #ffffff30
+}
 .zone-hint{font-size:11px;color:#91a2bd;margin-top:9px}
-.locked-zone{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:22px auto 0;max-width:370px;padding:15px;border:1px solid #d5ad5c55;border-radius:15px;background:#ffffff08;text-align:left}
+.locked-zone{
+ display:flex;align-items:center;justify-content:space-between;
+ gap:10px;margin:22px auto 0;max-width:370px;padding:15px;
+ border:1px solid #d5ad5c55;border-radius:15px;
+ background:#ffffff08;text-align:left
+}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
-.card{background:#ffffff0a;border:1px solid #ffffff18;border-radius:16px;padding:16px}
+.card{
+ background:#ffffff0a;border:1px solid #ffffff18;
+ border-radius:16px;padding:16px
+}
 .city-time{font-size:20px;font-weight:bold;margin-top:8px}
 .actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:15px}
-.action{border:0;border-radius:12px;padding:12px 18px;background:#29466e;color:white;font-weight:bold}
+.action{
+ border:0;border-radius:12px;padding:12px 18px;
+ background:#29466e;color:white;font-weight:bold;transition:.2s
+}
+.action:hover{transform:translateY(-2px);filter:brightness(1.15)}
 .action.primary{background:linear-gradient(135deg,#d5a74d,#f2d48e);color:#172033}
 .action.danger{background:#542a35;color:#ffd9df}
-.timer-display{text-align:center;font-size:clamp(40px,10vw,65px);font-weight:bold;margin:25px 0;font-variant-numeric:tabular-nums}
-input,select{background:#0b1528;color:white;border:1px solid #ffffff30;border-radius:9px;padding:10px}
-.theme{border:1px solid #ffffff25;background:#ffffff0b;color:white;padding:15px;border-radius:14px;text-align:left}
-.theme.selected{border:2px solid #e8bd68}
+.timer-display{
+ text-align:center;font-size:clamp(40px,10vw,65px);
+ font-weight:bold;margin:25px 0;font-variant-numeric:tabular-nums
+}
+input,select{
+ background:#0b1528;color:white;border:1px solid #ffffff30;
+ border-radius:9px;padding:10px
+}
+.theme{
+ border:1px solid #ffffff25;background:#ffffff0b;
+ color:white;padding:15px;border-radius:14px;text-align:left;
+ transition:.25s
+}
+.theme:hover{border-color:#e8bd68;transform:translateY(-2px)}
+.theme.selected{border:2px solid var(--gold);background:#e8bd6812}
 .swatch{height:45px;border-radius:8px;margin-bottom:10px}
-.overlay{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;padding:18px;background:#02050bd9;backdrop-filter:blur(14px)}
+.section-title{
+ margin:26px 0 12px;color:#e8c879;
+ font-size:12px;font-weight:800;letter-spacing:2px
+}
+.design-card{
+ padding:18px;border:1px solid #ffffff18;
+ border-radius:17px;background:#ffffff08
+}
+.design-card h3{margin:0 0 7px;font-size:15px}
+.design-card p{color:#91a2bd;font-size:12px;line-height:1.5}
+.design-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px}
+.design-option{
+ min-height:75px;padding:13px;border-radius:13px;
+ background:#0c172a;border:1px solid #ffffff20;
+ color:#e7efff;text-align:left;transition:.2s
+}
+.design-option:hover{border-color:#e8bd68}
+.design-option.selected{
+ border:2px solid #e8bd68;
+ background:linear-gradient(145deg,#d5a74d20,#ffffff05)
+}
+.option-title{display:block;font-weight:700;font-size:13px}
+.option-sub{display:block;font-size:10px;color:#91a2bd;margin-top:6px}
+.preview{
+ padding:22px;text-align:center;border-radius:17px;
+ border:1px solid #ffffff20;
+ background:radial-gradient(circle at center,#1d3b65,#091326);
+ margin-top:15px
+}
+.preview-clock{
+ width:145px;height:145px;border-radius:50%;margin:12px auto;
+ border:2px solid #91c6ff;position:relative;
+ display:grid;place-items:center;
+ box-shadow:0 0 30px #4c94ff35,inset 0 0 20px #0008
+}
+.preview-clock:before{
+ content:"";width:5px;height:48px;border-radius:10px;
+ background:#fff;position:absolute;top:24px;left:68px;
+ transform:rotate(35deg);transform-origin:bottom
+}
+.preview-clock:after{
+ content:"";width:3px;height:60px;border-radius:10px;
+ background:#8cc4ff;position:absolute;top:12px;left:69px;
+ transform:rotate(280deg);transform-origin:bottom
+}
+.preview-dot{width:11px;height:11px;border-radius:50%;background:#fff;z-index:2}
+.preview-time{font-size:30px;font-weight:800}
+.overlay{
+ position:fixed;inset:0;z-index:20;display:none;
+ align-items:center;justify-content:center;padding:18px;
+ background:#02050bd9;backdrop-filter:blur(14px)
+}
 .overlay.show{display:flex}
-.modal{width:min(100%,410px);position:relative;padding:28px 23px;text-align:center;border-radius:25px;background:linear-gradient(145deg,#1d2b45,#0b1222);border:1px solid #d6ad5b66;box-shadow:0 25px 90px #000b}
-.close{position:absolute;right:13px;top:12px;width:34px;height:34px;border:0;border-radius:50%;background:#ffffff12;color:white;font-size:21px}
+.modal{
+ width:min(100%,410px);position:relative;padding:28px 23px;
+ text-align:center;border-radius:25px;
+ background:linear-gradient(145deg,#1d2b45,#0b1222);
+ border:1px solid #d6ad5b66;box-shadow:0 25px 90px #000b
+}
+.close{
+ position:absolute;right:13px;top:12px;width:34px;height:34px;
+ border:0;border-radius:50%;background:#ffffff12;color:white;font-size:21px
+}
 .crown{font-size:35px;color:#e8bd68}
 .modal h2{color:#e8bd68;margin:8px 0}
 .modal p{color:#aabbd0;font-size:13px;line-height:1.5}
 .price{font-size:42px;font-weight:800;margin:18px 0 0}
-.paypal,.developer,.cancel{width:100%;padding:14px;border-radius:12px;margin-top:12px;font-weight:800}
+.paypal,.developer,.cancel{
+ width:100%;padding:14px;border-radius:12px;margin-top:12px;font-weight:800
+}
 .paypal{border:0;background:#ffc439;color:#17202b}
 .developer{background:#302819;color:#ffdf91;border:1px solid #d9b866}
 .cancel{background:#321923;color:#ff9da8;border:1px solid #a84c59}
 .message{font-size:13px;color:#a9e8bd;margin-top:15px;min-height:18px}
 .small{font-size:11px!important;color:#8392aa!important}
 footer{text-align:center;color:#7186a8;font-size:11px;padding:20px}
+
+/* PREMIUM ZEIGER: LUXURY */
+.clock.hand-luxury .hour{
+ width:9px;background:linear-gradient(90deg,#8796ae,#fff,#a9c5e9);
+ box-shadow:0 0 12px #fff8
+}
+.clock.hand-luxury .minute{
+ width:6px;background:linear-gradient(90deg,#6097d5,#e2f2ff);
+ box-shadow:0 0 13px #72baffaa
+}
+.clock.hand-luxury .second{
+ width:3px;background:#e9bd69;
+ box-shadow:0 0 12px #e9bd69
+}
+.clock.hand-luxury .center{
+ width:18px;height:18px;background:#e8bd68;
+ border:3px solid white;box-shadow:0 0 15px #e8bd68
+}
+
+/* PREMIUM ZEIGER: NEON */
+.clock.hand-neon{
+ border-color:#8dd9ff;
+ box-shadow:0 0 18px #42bfff70,0 0 55px #42bfff35,inset 0 0 35px #0009
+}
+.clock.hand-neon .hour{
+ background:#fff;box-shadow:0 0 15px #fff,0 0 25px #78caff
+}
+.clock.hand-neon .minute{
+ background:#62d4ff;box-shadow:0 0 16px #62d4ff
+}
+.clock.hand-neon .second{
+ background:#ff75c3;box-shadow:0 0 14px #ff75c3
+}
+.clock.hand-neon .center{
+ background:#62d4ff;border-color:#fff;
+ box-shadow:0 0 16px #62d4ff
+}
+
+/* PREMIUM ZEIGER: GOLD */
+.clock.hand-gold{
+ border-color:#e8bd68;
+ box-shadow:0 0 35px #e8bd6830,inset 0 0 35px #0009
+}
+.clock.hand-gold .hour{
+ background:linear-gradient(90deg,#9c702e,#fff0b5,#c18d3d);
+ box-shadow:0 0 10px #e8bd6870
+}
+.clock.hand-gold .minute{
+ background:linear-gradient(90deg,#a77a34,#ffe3a0);
+ box-shadow:0 0 12px #e8bd6870
+}
+.clock.hand-gold .second{background:#fff0b5}
+.clock.hand-gold .center{
+ background:#e8bd68;border-color:#fff0b5;
+ box-shadow:0 0 15px #e8bd68
+}
+
+/* PREMIUM SCHRIFTARTEN */
+body.font-orbitron .digital,
+body.font-orbitron .timer-display{font-family:Orbitron,sans-serif;letter-spacing:0}
+body.font-space .digital,
+body.font-space .timer-display{font-family:"Space Grotesk",sans-serif;letter-spacing:-2px}
+body.font-playfair .digital,
+body.font-playfair .timer-display{font-family:"Playfair Display",serif;letter-spacing:-1px}
+body.font-inter .digital,
+body.font-inter .timer-display{font-family:Inter,sans-serif}
+
+/* PREMIUM UI */
+body.premium-ui .panel{
+ border-color:#e8bd6845;
+ box-shadow:0 20px 70px #0006,0 0 25px #e8bd6810
+}
+body.premium-ui .clock-card{animation:softGlow 4s ease-in-out infinite}
+@keyframes softGlow{
+ 0%,100%{filter:drop-shadow(0 0 0 #8bc7ff00)}
+ 50%{filter:drop-shadow(0 0 14px #8bc7ff18)}
+}
 @media(orientation:landscape) and (max-height:600px){
  body{background:#030303;padding:8px}
  header,.nav{display:none}
- #home.panel.active{height:calc(100dvh - 16px);display:flex;flex-direction:column;justify-content:center;align-items:center;border:0;background:#030303}
- #home .eyebrow,#home .city,#home .clock,#home .zone-box,#home .locked-zone{display:none}
- #home .digital{font-size:clamp(70px,19vw,180px);color:#ff3445;font-weight:300;letter-spacing:-7px;margin:0}
+ #home.panel.active{
+  height:calc(100dvh - 16px);display:flex;
+  flex-direction:column;justify-content:center;align-items:center;
+  border:0;background:#030303
+ }
+ #home .eyebrow,#home .city,#home .clock,
+ #home .zone-box,#home .locked-zone{display:none}
+ #home .digital{
+  font-size:clamp(70px,19vw,180px);
+  color:#ff3445;font-weight:300;letter-spacing:-7px;margin:0
+ }
  #home .date{font-size:20px;color:#cf777c}
  #home .zone{background:#2b1014;color:#ed777e}
 }
 </style>
 </head>
+
 <body>
 <div class="app">
 <header>
@@ -101,7 +365,7 @@ footer{text-align:center;color:#7186a8;font-size:11px;padding:20px}
   <h2>Weltzeituhr</h2>
   <div class="city" id="selectedCity">Dresden · Deutschland</div>
 
-  <div class="clock">
+  <div class="clock" id="mainClock">
    <div id="ticks"></div>
    <div id="numbers"></div>
    <div class="hand hour" id="hour"></div>
@@ -113,7 +377,6 @@ footer{text-align:center;color:#7186a8;font-size:11px;padding:20px}
   <div class="digital" id="time">00:00:00</div>
   <div class="date" id="date"></div>
   <div class="zone" id="zone">DEUTSCHE ZEIT</div>
-
   <div id="zonePremium"></div>
  </div>
 </section>
@@ -154,14 +417,63 @@ footer{text-align:center;color:#7186a8;font-size:11px;padding:20px}
 </section>
 
 <section class="panel" id="designs">
- <h2>✦ Premium Designs</h2>
- <p class="sub">Wähle deinen persönlichen Look.</p>
- <div class="grid">
-  <button class="theme selected" data-theme="blue" onclick="setTheme('blue')"><div class="swatch" style="background:linear-gradient(135deg,#203b67,#080d19)"></div>Ocean Blue</button>
-  <button class="theme" data-theme="gold" onclick="setTheme('gold')"><div class="swatch" style="background:linear-gradient(135deg,#60441b,#e8bd68)"></div>Gold Edition</button>
-  <button class="theme" data-theme="red" onclick="setTheme('red')"><div class="swatch" style="background:linear-gradient(135deg,#641c2a,#16080d)"></div>Red Edition</button>
-  <button class="theme" data-theme="purple" onclick="setTheme('purple')"><div class="swatch" style="background:linear-gradient(135deg,#442b70,#100b22)"></div>Neon Purple</button>
-  <button class="theme" data-theme="black" onclick="setTheme('black')"><div class="swatch" style="background:linear-gradient(135deg,#333,#050505)"></div>Pure Black</button>
+ <h2>✦ Premium Design Studio</h2>
+ <p class="sub">Gestalte deine Uhr mit exklusiven Premium-Designs.</p>
+
+ <div class="section-title">01 · ZEIGER-DESIGN</div>
+ <div class="design-card">
+  <h3>Premium Clock Hands</h3>
+  <p>Wähle einen neuen Stil für die Zeiger deiner analogen Uhr.</p>
+  <div class="design-options">
+   <button class="design-option" data-hand="luxury" onclick="setHandStyle('luxury')">
+    <span class="option-title">💎 Luxury</span>
+    <span class="option-sub">Silber und Gold</span>
+   </button>
+   <button class="design-option" data-hand="neon" onclick="setHandStyle('neon')">
+    <span class="option-title">⚡ Neon</span>
+    <span class="option-sub">Leuchtende Zeiger</span>
+   </button>
+   <button class="design-option" data-hand="gold" onclick="setHandStyle('gold')">
+    <span class="option-title">👑 Royal Gold</span>
+    <span class="option-sub">Eleganter Gold-Look</span>
+   </button>
+  </div>
+ </div>
+
+ <div class="section-title">02 · PREMIUM SCHRIFTARTEN</div>
+ <div class="design-card">
+  <h3>Exclusive Typography</h3>
+  <p>Verändere die Schrift deiner digitalen Uhr und Timer.</p>
+  <div class="design-options">
+   <button class="design-option" data-font="orbitron" onclick="setFontStyle('orbitron')">
+    <span class="option-title">ORBITRON</span>
+    <span class="option-sub">Futuristisch und digital</span>
+   </button>
+   <button class="design-option" data-font="space" onclick="setFontStyle('space')">
+    <span class="option-title">SPACE</span>
+    <span class="option-sub">Modern und technisch</span>
+   </button>
+   <button class="design-option" data-font="playfair" onclick="setFontStyle('playfair')">
+    <span class="option-title">PLAYFAIR</span>
+    <span class="option-sub">Eleganter Luxus-Look</span>
+   </button>
+   <button class="design-option" data-font="inter" onclick="setFontStyle('inter')">
+    <span class="option-title">INTER</span>
+    <span class="option-sub">Clean und minimalistisch</span>
+   </button>
+  </div>
+ </div>
+
+ <div class="section-title">03 · LIVE-VORSCHAU</div>
+ <div class="preview">
+  <div class="sub">DEIN AKTUELLES DESIGN</div>
+  <div class="preview-clock"><div class="preview-dot"></div></div>
+  <div class="preview-time" id="previewTime">12:45</div>
+  <div class="sub" id="previewLabel">Luxury · Orbitron</div>
+ </div>
+
+ <div class="actions">
+  <button class="action" onclick="resetDesign()">↺ Standarddesign</button>
  </div>
 </section>
 
@@ -183,10 +495,13 @@ footer{text-align:center;color:#7186a8;font-size:11px;padding:20px}
     <option value="large">Groß</option>
    </select>
   </div>
-  <div class="card"><button class="action primary" onclick="openPremium()">Premium verwalten</button></div>
+  <div class="card">
+   <button class="action primary" onclick="openPremium()">Premium verwalten</button>
+  </div>
  </div>
 </section>
-<footer>DEUTSCHLAND-UHR · PREMIUM EDITION</footer>
+
+<footer>DEUTSCHLAND-UHR · PREMIUM EDITION 3.0</footer>
 </div>
 
 <div class="overlay" id="premiumOverlay" onclick="outsideClose(event)">
@@ -234,6 +549,9 @@ let selectedZone=localStorage.getItem("deutschlandUhrZone")||"Europe/Berlin";
 let selectedName=localStorage.getItem("deutschlandUhrCity")||"Dresden";
 let selectedCountry=localStorage.getItem("deutschlandUhrCountry")||"Deutschland";
 
+let handStyle=localStorage.getItem("deutschlandUhrHands")||"luxury";
+let fontStyle=localStorage.getItem("deutschlandUhrFont")||"orbitron";
+
 function refreshPremium(){
  $("premiumStatus").textContent=premium?"✦ PREMIUM AKTIV":"✦ PREMIUM";
  document.querySelectorAll(".nav button").forEach(b=>{
@@ -241,7 +559,9 @@ function refreshPremium(){
   if(b.dataset.tab!=="home"&&!premium)b.textContent+=" 🔒";
  });
  renderZoneControl();
+ applyDesign();
 }
+
 function renderZoneControl(){
  if(premium){
   $("zonePremium").innerHTML=`
@@ -260,6 +580,7 @@ function renderZoneControl(){
    </div>`;
  }
 }
+
 function changeCity(value){
  if(!premium){openPremium();return}
  const [zone,name,country]=value.split("|");
@@ -269,8 +590,6 @@ function changeCity(value){
  localStorage.setItem("deutschlandUhrCountry",country);
  update();
 }
-
-refreshPremium();
 
 for(let i=0;i<60;i++){
  const t=document.createElement("div");
@@ -345,6 +664,11 @@ function update(){
   timeZone:selectedZone,timeZoneName:"long"
  }).formatToParts(now).find(x=>x.type==="timeZoneName")?.value.toUpperCase()||"LOKALE ZEIT";
 
+ $("previewTime").textContent=new Intl.DateTimeFormat("de-DE",{
+  timeZone:selectedZone,hour:"2-digit",minute:"2-digit",
+  hour12:$("format").value==="12"
+ }).format(now);
+
  renderWorld(now);
 }
 setInterval(update,100);
@@ -364,6 +688,7 @@ function openPremium(){
 function closePremium(){$("premiumOverlay").classList.remove("show")}
 function outsideClose(e){if(e.target.id==="premiumOverlay")closePremium()}
 function paymentInfo(){alert("PayPal ist noch nicht verbunden. Es wurde keine Zahlung ausgelöst.")}
+
 function unlockPremium(){
  premium=true;
  localStorage.setItem("deutschlandUhrPremium","true");
@@ -379,6 +704,48 @@ function cancelPremium(){
  refreshPremium();
  $("premiumMessage").textContent="Premium wurde deaktiviert.";
  setTimeout(closePremium,1200);
+}
+
+/* PREMIUM DESIGN SYSTEM */
+function applyDesign(){
+ const clock=$("mainClock");
+ clock.classList.remove("hand-luxury","hand-neon","hand-gold");
+ document.body.classList.remove("font-orbitron","font-space","font-playfair","font-inter","premium-ui");
+
+ if(premium){
+  clock.classList.add("hand-"+handStyle);
+  document.body.classList.add("font-"+fontStyle,"premium-ui");
+ }
+
+ document.querySelectorAll("[data-hand]").forEach(b=>{
+  b.classList.toggle("selected",premium&&b.dataset.hand===handStyle);
+ });
+ document.querySelectorAll("[data-font]").forEach(b=>{
+  b.classList.toggle("selected",premium&&b.dataset.font===fontStyle);
+ });
+
+ $("previewLabel").textContent=(premium?handStyle:"Standard")+" · "+(premium?fontStyle:"Standard");
+}
+
+function setHandStyle(style){
+ if(!premium){openPremium();return}
+ handStyle=style;
+ localStorage.setItem("deutschlandUhrHands",style);
+ applyDesign();
+}
+function setFontStyle(style){
+ if(!premium){openPremium();return}
+ fontStyle=style;
+ localStorage.setItem("deutschlandUhrFont",style);
+ applyDesign();
+}
+function resetDesign(){
+ if(!premium){openPremium();return}
+ handStyle="luxury";
+ fontStyle="orbitron";
+ localStorage.setItem("deutschlandUhrHands",handStyle);
+ localStorage.setItem("deutschlandUhrFont",fontStyle);
+ applyDesign();
 }
 
 let swRunning=false,swStart=0,swElapsed=0,swInterval=null,laps=[];
@@ -435,17 +802,16 @@ function resetCountdown(){
 }
 
 const themes={
- blue:["#203b67","#101b31","#080d19","#77aaff"],
- gold:["#60441b","#332512","#100d08","#e8bd68"],
- red:["#641c2a","#29101a","#10070c","#ff727f"],
- purple:["#442b70","#21143d","#0c0819","#bd9aff"],
- black:["#333","#171717","#050505","#eee"]
+ blue:["#203b67","#101b31","#080d19"],
+ gold:["#60441b","#332512","#100d08"],
+ red:["#641c2a","#29101a","#10070c"],
+ purple:["#442b70","#21143d","#0c0819"],
+ black:["#333","#171717","#050505"]
 };
 function setTheme(name){
  if(!premium){openPremium();return}
  const t=themes[name];
  document.body.style.background=`radial-gradient(ellipse at 50% 0%,${t[0]},${t[1]} 45%,${t[2]})`;
- document.documentElement.style.setProperty("--blue",t[3]);
  document.querySelectorAll(".theme").forEach(x=>x.classList.toggle("selected",x.dataset.theme===name));
  localStorage.setItem("deutschlandUhrTheme",name);
 }
@@ -453,6 +819,9 @@ function changeFont(){
  const v=$("fontSize").value;
  $("time").style.fontSize=v==="small"?"42px":v==="large"?"76px":"clamp(43px,9vw,66px)";
 }
+
+refreshPremium();
+
 const saved=localStorage.getItem("deutschlandUhrTheme");
 if(premium&&saved&&themes[saved])setTheme(saved);
 </script>
