@@ -84,27 +84,26 @@ input,select{background:#0b1528;color:white;border:1px solid #ffffff30;border-ra
 .card-brands{margin-top:15px;color:#e8bd68;font-weight:800;font-size:12px}
 footer{text-align:center;color:#7186a8;font-size:11px;padding:20px}
 
-/* FUTURISTISCHE RAINBOW-WELTZEITUHR */
+/* WELTZEITUHR OHNE PREMIUM */
 #home .clock-card h2{
  display:table;
  margin:14px auto 22px;
+ font-family:Inter,sans-serif;
+ font-size:clamp(21px,5vw,32px);
+ font-weight:800;
+ letter-spacing:1px;
+ color:#eaf1ff;
+}
+
+/* RAINBOW-ANIMATION NUR MIT PREMIUM */
+body.premium-ui #home .clock-card h2{
  font-family:'Orbitron',sans-serif;
  font-size:clamp(21px,5vw,32px);
  font-weight:900;
  letter-spacing:3px;
  text-transform:uppercase;
  line-height:1.4;
- background:linear-gradient(
-  90deg,
-  #ff3030,
-  #ff9b35,
-  #ffe44d,
-  #42e879,
-  #36cfff,
-  #7775ff,
-  #e64cff,
-  #ff3030
- );
+ background:linear-gradient(90deg,#ff3030,#ff9b35,#ffe44d,#42e879,#36cfff,#7775ff,#e64cff,#ff3030);
  background-size:300% 100%;
  background-clip:text;
  -webkit-background-clip:text;
@@ -218,7 +217,7 @@ body.premium-ui .panel{border-color:#e8bd6845;box-shadow:0 20px 70px #0006,0 0 2
  <div class="card"><label>Uhrgröße</label><br><select id="fontSize" onchange="changeFont()"><option value="small">Klein</option><option value="normal" selected>Normal</option><option value="large">Groß</option></select></div>
  <div class="card"><button class="action primary" onclick="openPremium()">Premium verwalten</button></div>
  </div></section>
-<footer>DEUTSCHLAND-UHR · PREMIUM EDITION 4.4</footer>
+<footer>DEUTSCHLAND-UHR · PREMIUM EDITION 4.5</footer>
 </div>
 
 <div class="overlay" id="premiumOverlay" onclick="outsideClose(event)">
@@ -336,7 +335,10 @@ function applyDesign(){
  const clock=$("mainClock");
  clock.classList.remove("premium-clock","hand-luxury","hand-neon","hand-gold");
  document.body.classList.remove("font-orbitron","font-space","font-playfair","font-inter","premium-ui");
- if(premium){clock.classList.add("premium-clock","hand-"+handStyle);document.body.classList.add("font-"+fontStyle,"premium-ui")}
+ if(premium){
+  clock.classList.add("premium-clock","hand-"+handStyle);
+  document.body.classList.add("font-"+fontStyle,"premium-ui");
+ }
  document.querySelectorAll("[data-hand]").forEach(b=>b.classList.toggle("selected",premium&&b.dataset.hand===handStyle));
  document.querySelectorAll("[data-font]").forEach(b=>b.classList.toggle("selected",premium&&b.dataset.font===fontStyle));
  $("previewLabel").textContent=(premium?handStyle:"Standard")+" · "+(premium?fontStyle:"Standard");
@@ -344,7 +346,9 @@ function applyDesign(){
 function refreshPremium(){
  $("premiumStatus").textContent=premium?"✦ PREMIUM AKTIV":"✦ PREMIUM";
  document.querySelectorAll(".nav button").forEach(b=>{b.textContent=b.textContent.replace(" 🔒","");if(b.dataset.tab!=="home"&&!premium)b.textContent+=" 🔒"});
- renderZoneControl();applyDesign();createClockTicks();
+ renderZoneControl();
+ applyDesign();
+ createClockTicks();
 }
 document.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>{
  if(b.dataset.tab!=="home"&&!premium){openPremium();return}
@@ -363,15 +367,19 @@ function outsideCardClose(e){if(e.target.id==="cardOverlay")closeCardPayment()}
 function cardPaymentInfo(){$("cardMessage").textContent="Der sichere Kreditkartenanbieter ist noch nicht verbunden. Es wurde keine Zahlung ausgelöst."}
 
 function unlockPremium(){
- premium=true;localStorage.setItem("deutschlandUhrPremium","true");
- refreshPremium();$("premiumMessage").textContent="✓ Sie haben erfolgreich Premium freigeschaltet!";
+ premium=true;
+ localStorage.setItem("deutschlandUhrPremium","true");
+ refreshPremium();
+ $("premiumMessage").textContent="✓ Sie haben erfolgreich Premium freigeschaltet!";
  setTimeout(closePremium,1200);
 }
 function cancelPremium(){
  if(!premium){alert("Premium ist momentan nicht freigeschaltet.");return}
  if(!confirm("Möchtest du Premium wirklich deaktivieren?"))return;
- premium=false;localStorage.removeItem("deutschlandUhrPremium");
- refreshPremium();$("premiumMessage").textContent="Premium wurde deaktiviert.";
+ premium=false;
+ localStorage.removeItem("deutschlandUhrPremium");
+ refreshPremium();
+ $("premiumMessage").textContent="Premium wurde deaktiviert.";
  setTimeout(closePremium,1200);
 }
 function setHandStyle(s){if(!premium)return openPremium();handStyle=s;localStorage.setItem("deutschlandUhrHands",s);applyDesign()}
