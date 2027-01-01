@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#080d19">
 <title>Deutschland-Uhr | Premium Edition</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
 <style>
 :root{--gold:#e8bd68;--blue:#83baff;--bg1:#203b67;--bg2:#101b31;--bg3:#070b13}
@@ -84,11 +84,16 @@ input,select{background:#0b1528;color:white;border:1px solid #ffffff30;border-ra
 .card-brands{margin-top:15px;color:#e8bd68;font-weight:800;font-size:12px}
 footer{text-align:center;color:#7186a8;font-size:11px;padding:20px}
 
-/* RAINBOW-ANIMATION FÜR WELTZEITUHR */
+/* FUTURISTISCHE RAINBOW-WELTZEITUHR */
 #home .clock-card h2{
  display:table;
- margin:12px auto 20px;
+ margin:14px auto 22px;
+ font-family:'Orbitron',sans-serif;
+ font-size:clamp(21px,5vw,32px);
  font-weight:900;
+ letter-spacing:3px;
+ text-transform:uppercase;
+ line-height:1.4;
  background:linear-gradient(
   90deg,
   #ff3030,
@@ -106,7 +111,7 @@ footer{text-align:center;color:#7186a8;font-size:11px;padding:20px}
  color:transparent;
  -webkit-text-fill-color:transparent;
  animation:worldRainbow 5s linear infinite;
- filter:drop-shadow(0 0 9px #8b65ff55);
+ filter:drop-shadow(0 0 5px #8b65ff80) drop-shadow(0 0 12px #4c9aff55);
 }
 @keyframes worldRainbow{
  from{background-position:0% 50%}
@@ -213,7 +218,7 @@ body.premium-ui .panel{border-color:#e8bd6845;box-shadow:0 20px 70px #0006,0 0 2
  <div class="card"><label>Uhrgröße</label><br><select id="fontSize" onchange="changeFont()"><option value="small">Klein</option><option value="normal" selected>Normal</option><option value="large">Groß</option></select></div>
  <div class="card"><button class="action primary" onclick="openPremium()">Premium verwalten</button></div>
  </div></section>
-<footer>DEUTSCHLAND-UHR · PREMIUM EDITION 4.3</footer>
+<footer>DEUTSCHLAND-UHR · PREMIUM EDITION 4.4</footer>
 </div>
 
 <div class="overlay" id="premiumOverlay" onclick="outsideClose(event)">
