@@ -3,96 +3,360 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#080d1a">
-<title>Deutschland-Uhr</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080b14">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Deutschland-Uhr">
+<title>Deutschland-Uhr 2.0</title>
+
 <style>
 *{box-sizing:border-box}
+
+:root{
+ --blue:#8ebaff;
+ --red:#ff303d;
+}
+
 body{
- margin:0;min-height:100vh;display:grid;place-items:center;
- background:radial-gradient(circle at top,#20385f,#080d1a 70%);
- color:#edf3ff;font-family:Arial,sans-serif;padding:20px
+ margin:0;
+ min-height:100vh;
+ min-height:100dvh;
+ display:grid;
+ place-items:center;
+ padding:20px;
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+ color:#f3f6ff;
+ background:
+ radial-gradient(ellipse at 50% 10%,#203b67 0%,#101b31 38%,#070b14 100%);
+ transition:background .5s ease;
+ overflow:hidden;
 }
-main{
- width:min(100%,430px);text-align:center;padding:30px 20px;
- border:1px solid #ffffff25;border-radius:30px;
- background:#101d34e8;box-shadow:0 20px 70px #0009
+
+.app{
+ width:min(100%,460px);
+ padding:32px 25px 27px;
+ text-align:center;
+ border:1px solid #ffffff20;
+ border-radius:32px;
+ background:linear-gradient(145deg,#172743ed,#0b1428f5);
+ box-shadow:0 25px 90px #0009,inset 0 1px #ffffff18;
+ transition:all .5s ease;
 }
-h1{font-size:30px;margin:12px 0 5px}
-.city{color:#9eb8e6;margin-bottom:28px}
+
+.eyebrow{
+ font-size:11px;
+ letter-spacing:5px;
+ color:#9bbcff;
+ font-weight:700;
+}
+
+h1{
+ font-size:30px;
+ letter-spacing:-1px;
+ margin:12px 0 5px;
+}
+
+.city{
+ color:#aabbd8;
+ font-size:14px;
+ margin-bottom:28px;
+}
+
 .clock{
- width:min(75vw,290px);aspect-ratio:1;border-radius:50%;
- margin:auto;position:relative;
- background:radial-gradient(circle,#1c3152,#080e1c);
- border:3px solid #789edc;
- box-shadow:0 0 35px #438cff35,inset 0 0 30px #0009
+ width:min(72vw,300px);
+ aspect-ratio:1;
+ margin:auto;
+ position:relative;
+ border-radius:50%;
+ background:
+ radial-gradient(circle at 50% 45%,#1d355b,#0b1426 72%);
+ border:2px solid #8ebaff;
+ box-shadow:
+ 0 0 0 7px #8ebaff0c,
+ 0 0 40px #498cff25,
+ inset 0 0 35px #0009;
 }
-.number{position:absolute;font-weight:bold;color:#dce9ff;
- transform:translate(-50%,-50%)}
-.hand{position:absolute;left:50%;bottom:50%;transform-origin:50% 100%;
- border-radius:8px}
-.hour{height:25%;width:7px;background:white}
-.minute{height:35%;width:4px;background:#9fc5ff}
-.second{height:39%;width:2px;background:#55a5ff}
-.center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
- width:13px;height:13px;border-radius:50%;background:white}
-#time{font-size:48px;font-weight:bold;margin-top:27px;
- font-variant-numeric:tabular-nums}
-#date{color:#b5c5e1;margin-top:8px}
-#zone{display:inline-block;margin-top:22px;padding:10px 18px;
- border-radius:30px;background:#29466c;color:#c8dcff;font-size:12px}
+
+.tick{
+ position:absolute;
+ left:50%;
+ top:0;
+ width:2px;
+ height:8px;
+ margin-left:-1px;
+ background:#7186a8;
+ transform-origin:50% calc(min(36vw,150px));
+}
+
+.tick.major{
+ width:3px;
+ height:15px;
+ margin-left:-1.5px;
+ background:#e4edff;
+}
+
+.number{
+ position:absolute;
+ transform:translate(-50%,-50%);
+ font-size:14px;
+ font-weight:700;
+ color:#e4edff;
+}
+
+.hand{
+ position:absolute;
+ left:50%;
+ bottom:50%;
+ transform-origin:50% 100%;
+ border-radius:20px;
+ z-index:3;
+}
+
+.hour{
+ width:8px;
+ height:24%;
+ background:linear-gradient(to right,#b9c9e6,#fff,#a9bad8);
+ box-shadow:0 0 12px #fff4;
+}
+
+.minute{
+ width:5px;
+ height:34%;
+ background:linear-gradient(to right,#7ba7ed,#d8e8ff,#7ba7ed);
+}
+
+.second{
+ width:2px;
+ height:40%;
+ background:#55a5ff;
+ box-shadow:0 0 9px #55a5ff;
+}
+
+.center{
+ position:absolute;
+ left:50%;
+ top:50%;
+ width:15px;
+ height:15px;
+ transform:translate(-50%,-50%);
+ border-radius:50%;
+ background:#fff;
+ border:3px solid #75a9f7;
+ z-index:5;
+ box-shadow:0 0 12px #7bb4ff;
+}
+
+.digital{
+ margin-top:27px;
+ font-size:clamp(43px,11vw,59px);
+ font-weight:700;
+ letter-spacing:-2px;
+ font-variant-numeric:tabular-nums;
+}
+
+.date{
+ color:#b5c5e1;
+ margin-top:5px;
+ font-size:15px;
+}
+
+.zone{
+ display:inline-block;
+ margin-top:21px;
+ padding:10px 17px;
+ border-radius:30px;
+ background:#31527c;
+ color:#d5e5ff;
+ font-size:11px;
+ letter-spacing:.5px;
+}
+
+.footer{
+ margin-top:20px;
+ font-size:11px;
+ color:#7186a8;
+}
+
+/* QUERFORMAT: ROTE STANDBY-UHR */
+
+@media (orientation:landscape) and (max-height:600px){
+
+ body{
+  background:#030303;
+  padding:12px;
+ }
+
+ .app{
+  width:100%;
+  max-width:none;
+  height:calc(100dvh - 24px);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  border:0;
+  border-radius:0;
+  background:#030303;
+  box-shadow:none;
+  padding:10px;
+ }
+
+ .eyebrow,.city,.clock,.footer{
+  display:none;
+ }
+
+ h1{
+  display:none;
+ }
+
+ .digital{
+  margin:0;
+  font-size:clamp(75px,19vw,190px);
+  line-height:1;
+  letter-spacing:-8px;
+  color:#ff3445;
+  text-shadow:0 0 15px #ff253655,0 0 55px #ff253622;
+  font-weight:300;
+ }
+
+ .date{
+  margin-top:20px;
+  font-size:clamp(15px,3vw,25px);
+  color:#c66c73;
+  letter-spacing:2px;
+ }
+
+ .zone{
+  margin-top:22px;
+  background:#2b1014;
+  color:#ed777e;
+  border:1px solid #6c252b;
+ }
+}
 </style>
 </head>
+
 <body>
-<main>
-<div style="letter-spacing:4px;color:#91b8ff;font-size:12px">PRÄZISE ORTSZEIT</div>
-<h1>Deutschland-Uhr</h1>
-<div class="city">Dresden · Deutschland</div>
-<div class="clock" id="clock">
-<div id="numbers"></div>
-<div class="hand hour" id="hour"></div>
-<div class="hand minute" id="minute"></div>
-<div class="hand second" id="second"></div>
-<div class="center"></div>
-</div>
-<div id="time">--:--:--</div>
-<div id="date"></div>
-<div id="zone">DEUTSCHE ZEIT</div>
+<main class="app">
+
+ <div class="eyebrow">PRECISION TIME</div>
+ <h1>Deutschland-Uhr</h1>
+ <div class="city">Dresden · Deutschland</div>
+
+ <div class="clock" id="clock">
+  <div id="ticks"></div>
+  <div id="numbers"></div>
+
+  <div class="hand hour" id="hour"></div>
+  <div class="hand minute" id="minute"></div>
+  <div class="hand second" id="second"></div>
+  <div class="center"></div>
+ </div>
+
+ <div class="digital" id="time">00:00:00</div>
+ <div class="date" id="date">Datum wird geladen</div>
+ <div class="zone" id="zone">DEUTSCHE ZEIT</div>
+
+ <div class="footer">EUROPE / BERLIN · AUTOMATISCHE ZEITUMSTELLUNG</div>
+
 </main>
+
 <script>
+const $=id=>document.getElementById(id);
+
+// 60 einzelne Striche
+for(let i=0;i<60;i++){
+ const tick=document.createElement("div");
+ tick.className="tick"+(i%5===0?" major":"");
+ tick.style.transform=`translateX(-50%) rotate(${i*6}deg)`;
+ $("ticks").appendChild(tick);
+}
+
+// Zahlen auf dem Zifferblatt
 for(let i=1;i<=12;i++){
- let n=document.createElement("span");
- n.className="number";n.textContent=i;
- let a=(i*30-90)*Math.PI/180;
- n.style.left=(50+40*Math.cos(a))+"%";
- n.style.top=(50+40*Math.sin(a))+"%";
- document.getElementById("numbers").appendChild(n);
+ const number=document.createElement("div");
+ number.className="number";
+ number.textContent=i;
+
+ const angle=(i*30-90)*Math.PI/180;
+ number.style.left=(50+39*Math.cos(angle))+"%";
+ number.style.top=(50+39*Math.sin(angle))+"%";
+
+ $("numbers").appendChild(number);
 }
+
+const timeFormat=new Intl.DateTimeFormat("de-DE",{
+ timeZone:"Europe/Berlin",
+ hour:"2-digit",
+ minute:"2-digit",
+ second:"2-digit",
+ hour12:false
+});
+
+const dateFormat=new Intl.DateTimeFormat("de-DE",{
+ timeZone:"Europe/Berlin",
+ weekday:"long",
+ day:"2-digit",
+ month:"long",
+ year:"numeric"
+});
+
+const zoneFormat=new Intl.DateTimeFormat("de-DE",{
+ timeZone:"Europe/Berlin",
+ timeZoneName:"long"
+});
+
 function update(){
+
  const now=new Date();
+
  const parts=new Intl.DateTimeFormat("en-GB",{
-  timeZone:"Europe/Berlin",hour:"2-digit",minute:"2-digit",
-  second:"2-digit",hourCycle:"h23"
+  timeZone:"Europe/Berlin",
+  hour:"2-digit",
+  minute:"2-digit",
+  second:"2-digit",
+  hourCycle:"h23"
  }).formatToParts(now);
- const p={};parts.forEach(x=>p[x.type]=x.value);
- const h=Number(p.hour)%24,m=Number(p.minute),s=Number(p.second);
- document.getElementById("hour").style.transform=
- `translateX(-50%) rotate(${h%12*30+m*.5}deg)`;
- document.getElementById("minute").style.transform=
- `translateX(-50%) rotate(${m*6+s*.1}deg)`;
- document.getElementById("second").style.transform=
- `translateX(-50%) rotate(${s*6}deg)`;
- document.getElementById("time").textContent=
- new Intl.DateTimeFormat("de-DE",{timeZone:"Europe/Berlin",
- hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false}).format(now);
- document.getElementById("date").textContent=
- new Intl.DateTimeFormat("de-DE",{timeZone:"Europe/Berlin",
- weekday:"long",day:"2-digit",month:"long",year:"numeric"}).format(now);
- document.getElementById("zone").textContent=
- new Intl.DateTimeFormat("de-DE",{timeZone:"Europe/Berlin",
- timeZoneName:"long"}).formatToParts(now).find(x=>x.type==="timeZoneName").value.toUpperCase();
+
+ const p={};
+ parts.forEach(x=>p[x.type]=x.value);
+
+ const h=Number(p.hour)%24;
+ const m=Number(p.minute);
+ const s=Number(p.second);
+
+ // Millisekunden sorgen für flüssigere Zeigerbewegung
+ const ms=now.getMilliseconds();
+ const seconds=s+ms/1000;
+ const minutes=m+seconds/60;
+ const hours=h+minutes/60;
+
+ $("hour").style.transform=
+  `translateX(-50%) rotate(${hours%12*30}deg)`;
+
+ $("minute").style.transform=
+  `translateX(-50%) rotate(${minutes*6}deg)`;
+
+ $("second").style.transform=
+  `translateX(-50%) rotate(${seconds*6}deg)`;
+
+ $("time").textContent=timeFormat.format(now);
+ $("date").textContent=dateFormat.format(now);
+
+ const zone=zoneFormat.formatToParts(now)
+  .find(x=>x.type==="timeZoneName");
+
+ $("zone").textContent=zone?zone.value.toUpperCase():"DEUTSCHE ZEIT";
 }
-update();setInterval(update,250);
+
+function animate(){
+ update();
+ requestAnimationFrame(animate);
+}
+
+animate();
 </script>
+
 </body>
 </html>
