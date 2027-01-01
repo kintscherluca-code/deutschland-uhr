@@ -29,8 +29,9 @@ h2{margin-top:0}
 .clock-card{text-align:center;padding:15px}
 .eyebrow{font-size:11px;letter-spacing:5px;color:#9bbcff}
 .city{color:#aabbd8;font-size:14px;margin:12px 0 20px}
-.clock{width:min(70vw,300px);aspect-ratio:1;margin:auto;position:relative;border-radius:50%;background:radial-gradient(circle,#243e67,#0a1428 75%);border:2px solid #86b8ff;box-shadow:0 0 35px #498cff30,inset 0 0 35px #0009;transition:.5s}
+.clock{width:min(70vw,300px);aspect-ratio:1;margin:auto;position:relative;border-radius:50%;background:radial-gradient(circle,#243e67,#0a1428 75%);border:2px solid #86b8ff;box-shadow:0 0 35px #498cff30,inset 0 0 35px #0009;transition:.5s;overflow:hidden}
 #ticks,#numbers{position:absolute;inset:0;border-radius:50%;pointer-events:none}
+#animationCanvas{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;border-radius:50%}
 .tick{position:absolute;width:2px;height:8px;left:50%;top:50%;margin:0;background:#7186a8;border-radius:3px;transform-origin:center}
 .tick.major{height:17px;width:3px;background:#e4edff}
 .number{position:absolute;transform:translate(-50%,-50%);font-size:14px;font-weight:bold}
@@ -82,47 +83,44 @@ input,select{background:#0b1528;color:white;border:1px solid #ffffff30;border-ra
 .card-pay{width:100%;padding:14px;border-radius:12px;margin-top:12px;font-weight:800;background:linear-gradient(135deg,#263d62,#426b9e);color:white;border:1px solid #83baff}
 .card-info-text{padding:15px;margin-top:14px;border-radius:13px;background:#101d32;color:#b9c9df;font-size:13px;line-height:1.6}
 .card-brands{margin-top:15px;color:#e8bd68;font-weight:800;font-size:12px}
+
+/* ANIMATIONSEINSTELLUNGEN */
+.animation-option{min-height:76px;padding:13px;border-radius:13px;background:#0c172a;border:1px solid #ffffff20;color:#e7efff;text-align:left}
+.animation-option.selected{border:2px solid #e8bd68;background:#d5a74d18}
+.animation-option .option-title{font-size:13px}
+.animation-option .option-sub{line-height:1.4}
+.animation-setting{padding:17px;border:1px solid #ffffff18;border-radius:17px;background:#ffffff08;margin-top:12px}
+.animation-setting select{width:100%;margin-top:8px}
+.animation-setting label{font-size:12px;color:#e8c879;font-weight:700}
+.animation-preview{margin-top:13px;padding:12px;border-radius:12px;background:#0a1428;color:#b8c9e5;font-size:12px;text-align:center}
+.premium-lock-note{font-size:12px;color:#e8bd68;margin-top:10px}
+
 footer{text-align:center;color:#7186a8;font-size:11px;padding:20px}
 
 /* WELTZEITUHR OHNE PREMIUM */
 #home .clock-card h2{
- display:table;
- margin:14px auto 22px;
- font-family:Inter,sans-serif;
- font-size:clamp(21px,5vw,32px);
- font-weight:800;
- letter-spacing:1px;
- color:#eaf1ff;
+ display:table;margin:14px auto 22px;
+ font-family:Inter,sans-serif;font-size:clamp(21px,5vw,32px);
+ font-weight:800;letter-spacing:1px;color:#eaf1ff;
 }
 
 /* RAINBOW-ANIMATION NUR MIT PREMIUM */
 body.premium-ui #home .clock-card h2{
- font-family:'Orbitron',sans-serif;
- font-size:clamp(21px,5vw,32px);
- font-weight:900;
- letter-spacing:3px;
- text-transform:uppercase;
- line-height:1.4;
+ font-family:'Orbitron',sans-serif;font-size:clamp(21px,5vw,32px);
+ font-weight:900;letter-spacing:3px;text-transform:uppercase;line-height:1.4;
  background:linear-gradient(90deg,#ff3030,#ff9b35,#ffe44d,#42e879,#36cfff,#7775ff,#e64cff,#ff3030);
- background-size:300% 100%;
- background-clip:text;
- -webkit-background-clip:text;
- color:transparent;
- -webkit-text-fill-color:transparent;
+ background-size:300% 100%;background-clip:text;-webkit-background-clip:text;
+ color:transparent;-webkit-text-fill-color:transparent;
  animation:worldRainbow 5s linear infinite;
  filter:drop-shadow(0 0 5px #8b65ff80) drop-shadow(0 0 12px #4c9aff55);
 }
-@keyframes worldRainbow{
- from{background-position:0% 50%}
- to{background-position:300% 50%}
-}
+@keyframes worldRainbow{from{background-position:0% 50%}to{background-position:300% 50%}}
 
 /* PREMIUM 3D UHR */
 .clock.premium-clock{
  border:3px solid #a9d2ff;
  background:radial-gradient(circle at 35% 25%,#365987 0%,#1b3456 27%,#0b172b 68%,#050b17 100%);
  box-shadow:0 0 0 5px #8bc4ff12,0 0 25px #5aaaff70,0 0 65px #398bff35,inset 0 0 0 3px #ffffff12,inset 0 0 65px #438fff24;
- overflow:hidden;
 }
 .clock.premium-clock:before{content:"";position:absolute;inset:5px;border-radius:50%;background:linear-gradient(145deg,#ffffff24,transparent 28%,transparent 65%,#6db6ff12),radial-gradient(ellipse at 28% 15%,#ffffff18,transparent 42%);pointer-events:none;z-index:2}
 .clock.premium-clock:after{content:"";position:absolute;inset:13px;border-radius:50%;border:1px solid #b6d9ff65;box-shadow:inset 0 0 12px #80baff30,0 0 12px #80baff25;pointer-events:none;z-index:1}
@@ -180,6 +178,7 @@ body.premium-ui .panel{border-color:#e8bd6845;box-shadow:0 20px 70px #0006,0 0 2
   <h2>Weltzeituhr</h2>
   <div class="city" id="selectedCity">Dresden · Deutschland</div>
   <div class="clock" id="mainClock">
+   <canvas id="animationCanvas"></canvas>
    <div id="ticks"></div><div id="numbers"></div>
    <div class="hand hour" id="hour"></div><div class="hand minute" id="minute"></div><div class="hand second" id="second"></div><div class="center"></div>
   </div>
@@ -212,11 +211,50 @@ body.premium-ui .panel{border-color:#e8bd6845;box-shadow:0 20px 70px #0006,0 0 2
  <div class="section-title">03 · LIVE-VORSCHAU</div><div class="preview"><div class="sub">DEIN AKTUELLES DESIGN</div><div class="preview-time" id="previewTime">12:45</div><div class="sub" id="previewLabel">Luxury · Orbitron</div></div>
  <div class="actions"><button class="action" onclick="resetDesign()">↺ Standarddesign</button></div>
 </section>
-<section class="panel" id="settings"><h2>⚙ Einstellungen</h2><div class="grid">
- <div class="card"><label>Zeitformat</label><br><select id="format" onchange="update()"><option value="24">24 Stunden</option><option value="12">12 Stunden</option></select></div>
- <div class="card"><label>Uhrgröße</label><br><select id="fontSize" onchange="changeFont()"><option value="small">Klein</option><option value="normal" selected>Normal</option><option value="large">Groß</option></select></div>
- <div class="card"><button class="action primary" onclick="openPremium()">Premium verwalten</button></div>
- </div></section>
+
+<section class="panel" id="settings">
+ <h2>⚙ Einstellungen</h2>
+ <div class="grid">
+  <div class="card"><label>Zeitformat</label><br><select id="format" onchange="update()"><option value="24">24 Stunden</option><option value="12">12 Stunden</option></select></div>
+  <div class="card"><label>Uhrgröße</label><br><select id="fontSize" onchange="changeFont()"><option value="small">Klein</option><option value="normal" selected>Normal</option><option value="large">Groß</option></select></div>
+  <div class="card"><button class="action primary" onclick="openPremium()">Premium verwalten</button></div>
+ </div>
+
+ <div class="section-title">✦ PREMIUM · LIVE ANIMATIONEN</div>
+ <div class="design-card">
+  <h3>Animation Engine</h3>
+  <p class="sub">Verleihe deiner Uhr einen animierten Hintergrund. Wähle deinen persönlichen Effekt.</p>
+  <div class="animation-setting">
+   <label for="animationEnabled">Animation aktivieren</label><br>
+   <select id="animationEnabled" onchange="setAnimationEnabled(this.value)">
+    <option value="on">Ein</option>
+    <option value="off">Aus</option>
+   </select>
+   <div class="premium-lock-note" id="animationLock"></div>
+  </div>
+  <div class="section-title">ANIMATION AUSWÄHLEN</div>
+  <div class="design-options" id="animationOptions">
+   <button class="animation-option" data-animation="rain" onclick="setAnimation('rain')"><span class="option-title">🌧️ Regentropfen</span><span class="option-sub">Tropfen fallen nach unten</span></button>
+   <button class="animation-option" data-animation="snow" onclick="setAnimation('snow')"><span class="option-title">❄️ Schneefall</span><span class="option-sub">Sanfte Schneeflocken</span></button>
+   <button class="animation-option" data-animation="neon" onclick="setAnimation('neon')"><span class="option-title">✨ Neon-Partikel</span><span class="option-sub">Leuchtende Partikel</span></button>
+   <button class="animation-option" data-animation="stars" onclick="setAnimation('stars')"><span class="option-title">🌌 Sternenhimmel</span><span class="option-sub">Funkelnde Sterne</span></button>
+   <button class="animation-option" data-animation="embers" onclick="setAnimation('embers')"><span class="option-title">🔥 Feuerfunken</span><span class="option-sub">Glühende Funken steigen auf</span></button>
+   <button class="animation-option" data-animation="rainbow" onclick="setAnimation('rainbow')"><span class="option-title">🌈 Rainbow Waves</span><span class="option-sub">Fließende Regenbogenfarben</span></button>
+   <button class="animation-option" data-animation="bubbles" onclick="setAnimation('bubbles')"><span class="option-title">🫧 Unterwasser</span><span class="option-sub">Luftblasen steigen auf</span></button>
+   <button class="animation-option" data-animation="aurora" onclick="setAnimation('aurora')"><span class="option-title">🌠 Polarlichter</span><span class="option-sub">Leuchtende Lichtwellen</span></button>
+  </div>
+  <div class="animation-setting">
+   <label for="animationSpeed">Animationsgeschwindigkeit</label>
+   <select id="animationSpeed" onchange="setAnimationSpeed(this.value)">
+    <option value="slow">Langsam</option>
+    <option value="normal">Normal</option>
+    <option value="fast">Schnell</option>
+   </select>
+  </div>
+  <div class="animation-preview" id="animationPreview">🌧️ Regentropfen · Normal</div>
+ </div>
+</section>
+
 <footer>DEUTSCHLAND-UHR · PREMIUM EDITION 4.5</footer>
 </div>
 
@@ -242,7 +280,7 @@ body.premium-ui .panel{border-color:#e8bd6845;box-shadow:0 20px 70px #0006,0 0 2
   <div class="card-info-text">
    <strong>🔒 Sichere Kartenzahlung</strong>
    <p>Die Eingabe deiner Kartendaten erfolgt ausschließlich über einen zertifizierten Zahlungsanbieter.</p>
-   <p>Diese Website fragt keine Karten-PIN ab und speichert keine Kartendaten.</p>
+   <p>Diese Website fragt keine Kartendaten ab und speichert keine Kartendaten.</p>
    <div class="card-brands">VISA · MASTERCARD</div>
   </div>
   <button class="card-pay" onclick="cardPaymentInfo()">Weiter zur Zahlung</button>
@@ -259,6 +297,186 @@ let selectedCountry=localStorage.getItem("deutschlandUhrCountry")||"Deutschland"
 let handStyle=localStorage.getItem("deutschlandUhrHands")||"luxury";
 let fontStyle=localStorage.getItem("deutschlandUhrFont")||"orbitron";
 
+/* ANIMATION ENGINE */
+let animationType=localStorage.getItem("deutschlandUhrAnimation")||"rain";
+let animationSpeed=localStorage.getItem("deutschlandUhrAnimationSpeed")||"normal";
+let animationEnabled=localStorage.getItem("deutschlandUhrAnimationEnabled")!=="off";
+const canvas=$("animationCanvas");
+const ctx=canvas.getContext("2d");
+let particles=[];
+let animationFrame=null;
+let lastParticleTime=0;
+let canvasWidth=0,canvasHeight=0;
+
+const animationNames={
+ rain:"🌧️ Regentropfen",
+ snow:"❄️ Schneefall",
+ neon:"✨ Neon-Partikel",
+ stars:"🌌 Sternenhimmel",
+ embers:"🔥 Feuerfunken",
+ rainbow:"🌈 Rainbow Waves",
+ bubbles:"🫧 Unterwasser",
+ aurora:"🌠 Polarlichter"
+};
+
+function resizeAnimationCanvas(){
+ const rect=canvas.getBoundingClientRect();
+ const dpr=Math.min(window.devicePixelRatio||1,2);
+ canvasWidth=rect.width;
+ canvasHeight=rect.height;
+ canvas.width=Math.round(rect.width*dpr);
+ canvas.height=Math.round(rect.height*dpr);
+ ctx.setTransform(dpr,0,0,dpr,0,0);
+}
+resizeAnimationCanvas();
+if("ResizeObserver" in window)new ResizeObserver(resizeAnimationCanvas).observe($("mainClock"));
+else window.addEventListener("resize",resizeAnimationCanvas);
+
+function random(min,max){return Math.random()*(max-min)+min}
+function createParticle(){
+ const w=canvasWidth,h=canvasHeight;
+ if(animationType==="rain")return{x:random(0,w),y:random(-h,0),vx:-1,vy:random(3,6),size:random(1,2.5),opacity:random(.3,.8)};
+ if(animationType==="snow")return{x:random(0,w),y:random(-h,0),vx:random(-.5,.5),vy:random(.5,1.5),size:random(1.5,3.5),opacity:random(.4,.9),phase:random(0,6)};
+ if(animationType==="neon")return{x:random(0,w),y:random(0,h),vx:random(-.5,.5),vy:random(-.5,.5),size:random(2,4),opacity:random(.5,1),hue:random(180,310),phase:random(0,6)};
+ if(animationType==="stars")return{x:random(0,w),y:random(0,h),vx:0,vy:0,size:random(1,2.5),opacity:random(.3,1),phase:random(0,6)};
+ if(animationType==="embers")return{x:random(0,w),y:random(h*.5,h),vx:random(-.5,.5),vy:random(-1.5,-.5),size:random(1.5,3),opacity:random(.5,1),hue:random(15,45)};
+ if(animationType==="bubbles")return{x:random(0,w),y:random(0,h),vx:random(-.3,.3),vy:random(-1.2,-.4),size:random(2,5),opacity:random(.3,.7)};
+ return{x:random(0,w),y:random(0,h),phase:random(0,6)};
+}
+function resetParticles(){
+ particles=[];
+ if(["rain","snow","neon","stars","embers","bubbles"].includes(animationType)){
+  const amount=animationType==="rain"?38:animationType==="snow"?35:animationType==="stars"?45:25;
+  for(let i=0;i<amount;i++)particles.push(createParticle());
+ }
+}
+function drawAnimation(timestamp){
+ if(!animationEnabled||!premium||!canvasWidth||!canvasHeight){
+  ctx.clearRect(0,0,canvasWidth,canvasHeight);
+  animationFrame=null;
+  return;
+ }
+ const speed=animationSpeed==="slow"?.55:animationSpeed==="fast"?1.8:1;
+ const w=canvasWidth,h=canvasHeight;
+ ctx.clearRect(0,0,w,h);
+
+ if(animationType==="rainbow"){
+  for(let i=0;i<5;i++){
+   const y=h*(.25+i*.12)+Math.sin(timestamp*.0005+i)*12;
+   const gradient=ctx.createLinearGradient(0,y-30,w,y+30);
+   gradient.addColorStop(0,`hsla(${(timestamp*.025+i*60)%360},100%,60%,0)`);
+   gradient.addColorStop(.5,`hsla(${(timestamp*.025+i*60)%360},100%,60%,.13)`);
+   gradient.addColorStop(1,`hsla(${(timestamp*.025+i*60)%360},100%,60%,0)`);
+   ctx.fillStyle=gradient;
+   ctx.beginPath();
+   ctx.ellipse(w/2,y,w*.55,18+Math.sin(timestamp*.0007+i)*8,0,0,Math.PI*2);
+   ctx.fill();
+  }
+ }else if(animationType==="aurora"){
+  for(let i=0;i<4;i++){
+   const y=h*(.28+i*.13);
+   const gradient=ctx.createLinearGradient(0,y-35,w,y+35);
+   gradient.addColorStop(0,"rgba(30,255,170,0)");
+   gradient.addColorStop(.4,`hsla(${140+i*35},100%,60%,.12)`);
+   gradient.addColorStop(.7,`hsla(${170+i*25},100%,65%,.18)`);
+   gradient.addColorStop(1,"rgba(80,100,255,0)");
+   ctx.fillStyle=gradient;
+   ctx.beginPath();
+   ctx.moveTo(0,y);
+   for(let x=0;x<=w;x+=5){
+    ctx.lineTo(x,y+Math.sin(x*.025+timestamp*.0007+i)*18+Math.sin(x*.012-timestamp*.0004)*9);
+   }
+   ctx.lineTo(w,h);ctx.lineTo(0,h);ctx.closePath();ctx.fill();
+  }
+ }else{
+  particles.forEach(p=>{
+   if(animationType==="rain"){
+    p.x+=p.vx*speed;p.y+=p.vy*speed;
+    ctx.strokeStyle=`rgba(145,205,255,${p.opacity})`;
+    ctx.lineWidth=p.size;
+    ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(p.x-3,p.y+9);ctx.stroke();
+   }else if(animationType==="snow"){
+    p.x+=(p.vx+Math.sin(timestamp*.001+p.phase)*.4)*speed;
+    p.y+=p.vy*speed;
+    ctx.fillStyle=`rgba(255,255,255,${p.opacity})`;
+    ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill();
+   }else if(animationType==="neon"){
+    p.x+=p.vx*speed;p.y+=p.vy*speed;
+    p.opacity=.5+Math.sin(timestamp*.003+p.phase)*.4;
+    ctx.shadowBlur=12;ctx.shadowColor=`hsl(${p.hue},100%,65%)`;
+    ctx.fillStyle=`hsla(${p.hue},100%,70%,${p.opacity})`;
+    ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill();
+    ctx.shadowBlur=0;
+   }else if(animationType==="stars"){
+    p.opacity=.25+(.65*(.5+.5*Math.sin(timestamp*.002+p.phase)));
+    ctx.fillStyle=`rgba(210,230,255,${p.opacity})`;
+    ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill();
+   }else if(animationType==="embers"){
+    p.x+=p.vx*speed;p.y+=p.vy*speed;
+    p.opacity=Math.max(.1,p.opacity-.002*speed);
+    ctx.shadowBlur=9;ctx.shadowColor=`hsl(${p.hue},100%,55%)`;
+    ctx.fillStyle=`hsla(${p.hue},100%,60%,${p.opacity})`;
+    ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill();
+    ctx.shadowBlur=0;
+   }else if(animationType==="bubbles"){
+    p.x+=p.vx*speed;p.y+=p.vy*speed;
+    ctx.strokeStyle=`rgba(160,220,255,${p.opacity})`;
+    ctx.lineWidth=1.2;
+    ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.stroke();
+    ctx.fillStyle="rgba(255,255,255,.25)";
+    ctx.beginPath();ctx.arc(p.x-p.size*.3,p.y-p.size*.3,Math.max(1,p.size*.2),0,Math.PI*2);ctx.fill();
+   }
+   if(p.y<-10||p.y>h+10||p.x<-10||p.x>w+10||p.opacity<.12){
+    Object.assign(p,createParticle());
+    if(animationType==="rain")p.y=random(-30,-5);
+    if(animationType==="snow")p.y=-5;
+    if(animationType==="embers")p.y=h+5;
+   }
+  });
+ }
+ animationFrame=requestAnimationFrame(drawAnimation);
+}
+function startAnimation(){
+ if(animationFrame)cancelAnimationFrame(animationFrame);
+ resetParticles();
+ animationFrame=requestAnimationFrame(drawAnimation);
+}
+function applyAnimationSettings(){
+ if(!premium){
+  $("animationLock").textContent="🔒 Diese Animationen sind Premium-exklusiv.";
+  $("animationEnabled").value="off";
+  $("animationPreview").textContent="🔒 Schalte Premium frei, um Animationen zu verwenden.";
+  document.querySelectorAll("[data-animation]").forEach(b=>b.classList.remove("selected"));
+  startAnimation();
+  return;
+ }
+ $("animationLock").textContent="✓ Premium Animation Engine freigeschaltet";
+ $("animationEnabled").value=animationEnabled?"on":"off";
+ $("animationSpeed").value=animationSpeed;
+ document.querySelectorAll("[data-animation]").forEach(b=>b.classList.toggle("selected",b.dataset.animation===animationType));
+ $("animationPreview").textContent=animationNames[animationType]+" · "+({slow:"Langsam",normal:"Normal",fast:"Schnell"}[animationSpeed]);
+ startAnimation();
+}
+function setAnimation(type){
+ if(!premium)return openPremium();
+ animationType=type;
+ localStorage.setItem("deutschlandUhrAnimation",type);
+ applyAnimationSettings();
+}
+function setAnimationSpeed(speed){
+ if(!premium)return openPremium();
+ animationSpeed=speed;
+ localStorage.setItem("deutschlandUhrAnimationSpeed",speed);
+ applyAnimationSettings();
+}
+function setAnimationEnabled(value){
+ if(!premium)return openPremium();
+ animationEnabled=value==="on";
+ localStorage.setItem("deutschlandUhrAnimationEnabled",animationEnabled?"on":"off");
+ applyAnimationSettings();
+}
+
+/* UHR */
 function createClockTicks(){
  const clock=$("mainClock"),ticks=$("ticks");
  if(!clock||!ticks)return;
@@ -348,12 +566,14 @@ function refreshPremium(){
  document.querySelectorAll(".nav button").forEach(b=>{b.textContent=b.textContent.replace(" 🔒","");if(b.dataset.tab!=="home"&&!premium)b.textContent+=" 🔒"});
  renderZoneControl();
  applyDesign();
+ applyAnimationSettings();
  createClockTicks();
 }
 document.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>{
  if(b.dataset.tab!=="home"&&!premium){openPremium();return}
  document.querySelectorAll(".nav button,.panel").forEach(x=>x.classList.remove("active"));
  b.classList.add("active");$(b.dataset.tab).classList.add("active");
+ if(b.dataset.tab==="settings")applyAnimationSettings();
 });
 
 function openPremium(){$("premiumMessage").textContent=premium?"✓ Premium ist bereits freigeschaltet!":"";$("premiumOverlay").classList.add("show")}
