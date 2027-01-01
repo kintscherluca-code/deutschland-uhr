@@ -3,19 +3,18 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080d19">
 <title>Deutschland-Uhr Premium</title>
 <style>
-:root{--gold:#e8bd68;--blue:#77aaff}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;padding:20px;background:radial-gradient(ellipse at 50% 0%,#203b67,#101b31 45%,#070b13);color:#f4f6ff;font-family:Arial,sans-serif}
+body{margin:0;min-height:100vh;padding:20px;background:radial-gradient(ellipse at 50% 0%,#203b67,#101b31 45%,#070b13);color:#f4f6ff;font-family:Arial,sans-serif;transition:background .3s}
 .app{width:min(100%,950px);margin:auto}
 header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;gap:12px}
 .brand{font-size:20px;font-weight:bold}
 .brand small{display:block;color:#91a2bd;font-size:10px;letter-spacing:3px;margin-top:5px}
 button{cursor:pointer;font:inherit}
-.premium-pill,.premium-button{border:1px solid #f5d58b88;border-radius:30px;padding:12px 19px;color:#ffe4a3;font-weight:800;background:linear-gradient(135deg,#59421b,#b88b38,#59421b)}
+.premium-pill{border:1px solid #f5d58b88;border-radius:30px;padding:12px 19px;color:#ffe4a3;font-weight:800;background:linear-gradient(135deg,#59421b,#b88b38,#59421b)}
 .nav{display:flex;gap:8px;overflow-x:auto;margin-bottom:15px}
 .nav button{white-space:nowrap;padding:12px 15px;border:1px solid #ffffff20;border-radius:12px;background:#ffffff0b;color:#c5d1e4}
 .nav button.active{background:linear-gradient(135deg,#d5a74d,#f2d48e);color:#172033;font-weight:bold}
@@ -25,7 +24,7 @@ h2{margin-top:0}
 .sub{color:#91a2bd;font-size:13px}
 .clock-card{text-align:center;padding:15px}
 .eyebrow{font-size:11px;letter-spacing:5px;color:#9bbcff}
-.city{color:#aabbd8;font-size:14px;margin:12px 0 25px}
+.city{color:#aabbd8;font-size:14px;margin:12px 0 20px}
 .clock{width:min(70vw,280px);aspect-ratio:1;margin:auto;position:relative;border-radius:50%;background:radial-gradient(circle,#243e67,#0a1428 75%);border:2px solid #86b8ff;box-shadow:0 0 35px #498cff30,inset 0 0 35px #0009}
 .tick{position:absolute;left:50%;top:0;width:2px;height:8px;margin-left:-1px;background:#7186a8;transform-origin:50% 140px}
 .tick.major{height:15px;width:3px;background:#e4edff}
@@ -37,7 +36,12 @@ h2{margin-top:0}
 .center{position:absolute;left:50%;top:50%;width:14px;height:14px;transform:translate(-50%,-50%);border-radius:50%;background:white;border:3px solid #75a9f7}
 .digital{font-size:clamp(43px,9vw,66px);font-weight:bold;letter-spacing:-3px;margin-top:24px;font-variant-numeric:tabular-nums}
 .date{font-size:14px;color:#b5c5e1;margin-top:6px}
-.zone{display:inline-block;margin-top:17px;padding:9px 16px;border-radius:30px;background:#31527c;color:#d5e5ff;font-size:11px}
+.zone{display:inline-block;margin-top:14px;padding:9px 16px;border-radius:30px;background:#31527c;color:#d5e5ff;font-size:11px}
+.zone-box{margin:22px auto 0;max-width:370px;padding:16px;border-radius:17px;border:1px solid #d5ad5c55;background:linear-gradient(145deg,#ffffff0d,#ffffff04);text-align:left}
+.zone-box label{display:block;font-size:12px;color:#e8c879;font-weight:bold;margin-bottom:9px}
+.zone-box select{width:100%;padding:12px;border-radius:10px;background:#0b1528;color:white;border:1px solid #ffffff30}
+.zone-hint{font-size:11px;color:#91a2bd;margin-top:9px}
+.locked-zone{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:22px auto 0;max-width:370px;padding:15px;border:1px solid #d5ad5c55;border-radius:15px;background:#ffffff08;text-align:left}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
 .card{background:#ffffff0a;border:1px solid #ffffff18;border-radius:16px;padding:16px}
 .city-time{font-size:20px;font-weight:bold;margin-top:8px}
@@ -48,14 +52,14 @@ h2{margin-top:0}
 .timer-display{text-align:center;font-size:clamp(40px,10vw,65px);font-weight:bold;margin:25px 0;font-variant-numeric:tabular-nums}
 input,select{background:#0b1528;color:white;border:1px solid #ffffff30;border-radius:9px;padding:10px}
 .theme{border:1px solid #ffffff25;background:#ffffff0b;color:white;padding:15px;border-radius:14px;text-align:left}
-.theme.selected{border:2px solid var(--gold)}
+.theme.selected{border:2px solid #e8bd68}
 .swatch{height:45px;border-radius:8px;margin-bottom:10px}
 .overlay{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;padding:18px;background:#02050bd9;backdrop-filter:blur(14px)}
 .overlay.show{display:flex}
 .modal{width:min(100%,410px);position:relative;padding:28px 23px;text-align:center;border-radius:25px;background:linear-gradient(145deg,#1d2b45,#0b1222);border:1px solid #d6ad5b66;box-shadow:0 25px 90px #000b}
 .close{position:absolute;right:13px;top:12px;width:34px;height:34px;border:0;border-radius:50%;background:#ffffff12;color:white;font-size:21px}
-.crown{font-size:35px;color:var(--gold)}
-.modal h2{color:var(--gold);margin:8px 0}
+.crown{font-size:35px;color:#e8bd68}
+.modal h2{color:#e8bd68;margin:8px 0}
 .modal p{color:#aabbd0;font-size:13px;line-height:1.5}
 .price{font-size:42px;font-weight:800;margin:18px 0 0}
 .paypal,.developer,.cancel{width:100%;padding:14px;border-radius:12px;margin-top:12px;font-weight:800}
@@ -69,7 +73,7 @@ footer{text-align:center;color:#7186a8;font-size:11px;padding:20px}
  body{background:#030303;padding:8px}
  header,.nav{display:none}
  #home.panel.active{height:calc(100dvh - 16px);display:flex;flex-direction:column;justify-content:center;align-items:center;border:0;background:#030303}
- #home .eyebrow,#home .city,#home .clock{display:none}
+ #home .eyebrow,#home .city,#home .clock,#home .zone-box,#home .locked-zone{display:none}
  #home .digital{font-size:clamp(70px,19vw,180px);color:#ff3445;font-weight:300;letter-spacing:-7px;margin:0}
  #home .date{font-size:20px;color:#cf777c}
  #home .zone{background:#2b1014;color:#ed777e}
@@ -94,17 +98,29 @@ footer{text-align:center;color:#7186a8;font-size:11px;padding:20px}
 <section class="panel active" id="home">
  <div class="clock-card">
   <div class="eyebrow">PRECISION TIME</div>
-  <h2>Deutschland-Uhr</h2>
-  <div class="city">Dresden · Deutschland</div>
-  <div class="clock"><div id="ticks"></div><div id="numbers"></div><div class="hand hour" id="hour"></div><div class="hand minute" id="minute"></div><div class="hand second" id="second"></div><div class="center"></div></div>
+  <h2>Weltzeituhr</h2>
+  <div class="city" id="selectedCity">Dresden · Deutschland</div>
+
+  <div class="clock">
+   <div id="ticks"></div>
+   <div id="numbers"></div>
+   <div class="hand hour" id="hour"></div>
+   <div class="hand minute" id="minute"></div>
+   <div class="hand second" id="second"></div>
+   <div class="center"></div>
+  </div>
+
   <div class="digital" id="time">00:00:00</div>
   <div class="date" id="date"></div>
   <div class="zone" id="zone">DEUTSCHE ZEIT</div>
+
+  <div id="zonePremium"></div>
  </div>
 </section>
 
 <section class="panel" id="world">
- <h2>🌍 Weltzeituhr</h2><p class="sub">Uhrzeiten auf der ganzen Welt.</p>
+ <h2>🌍 Weltzeituhr</h2>
+ <p class="sub">Uhrzeiten auf der ganzen Welt.</p>
  <div class="grid" id="worldClocks"></div>
 </section>
 
@@ -138,7 +154,8 @@ footer{text-align:center;color:#7186a8;font-size:11px;padding:20px}
 </section>
 
 <section class="panel" id="designs">
- <h2>✦ Premium Designs</h2><p class="sub">Wähle deinen persönlichen Look.</p>
+ <h2>✦ Premium Designs</h2>
+ <p class="sub">Wähle deinen persönlichen Look.</p>
  <div class="grid">
   <button class="theme selected" data-theme="blue" onclick="setTheme('blue')"><div class="swatch" style="background:linear-gradient(135deg,#203b67,#080d19)"></div>Ocean Blue</button>
   <button class="theme" data-theme="gold" onclick="setTheme('gold')"><div class="swatch" style="background:linear-gradient(135deg,#60441b,#e8bd68)"></div>Gold Edition</button>
@@ -151,12 +168,25 @@ footer{text-align:center;color:#7186a8;font-size:11px;padding:20px}
 <section class="panel" id="settings">
  <h2>⚙ Einstellungen</h2>
  <div class="grid">
-  <div class="card"><label>Zeitformat</label><br><select id="format" onchange="update()"><option value="24">24 Stunden</option><option value="12">12 Stunden</option></select></div>
-  <div class="card"><label>Uhrgröße</label><br><select id="fontSize" onchange="changeFont()"><option value="small">Klein</option><option value="normal" selected>Normal</option><option value="large">Groß</option></select></div>
+  <div class="card">
+   <label>Zeitformat</label><br>
+   <select id="format" onchange="update()">
+    <option value="24">24 Stunden</option>
+    <option value="12">12 Stunden</option>
+   </select>
+  </div>
+  <div class="card">
+   <label>Uhrgröße</label><br>
+   <select id="fontSize" onchange="changeFont()">
+    <option value="small">Klein</option>
+    <option value="normal" selected>Normal</option>
+    <option value="large">Groß</option>
+   </select>
+  </div>
   <div class="card"><button class="action primary" onclick="openPremium()">Premium verwalten</button></div>
  </div>
 </section>
-<footer>DEUTSCHLAND-UHR · EUROPE / BERLIN · PREMIUM EDITION</footer>
+<footer>DEUTSCHLAND-UHR · PREMIUM EDITION</footer>
 </div>
 
 <div class="overlay" id="premiumOverlay" onclick="outsideClose(event)">
@@ -179,59 +209,152 @@ footer{text-align:center;color:#7186a8;font-size:11px;padding:20px}
 const $=id=>document.getElementById(id);
 let premium=localStorage.getItem("deutschlandUhrPremium")==="true";
 
+const cities=[
+ {name:"Dresden",country:"Deutschland",zone:"Europe/Berlin"},
+ {name:"Berlin",country:"Deutschland",zone:"Europe/Berlin"},
+ {name:"Hamburg",country:"Deutschland",zone:"Europe/Berlin"},
+ {name:"München",country:"Deutschland",zone:"Europe/Berlin"},
+ {name:"London",country:"Großbritannien",zone:"Europe/London"},
+ {name:"Paris",country:"Frankreich",zone:"Europe/Paris"},
+ {name:"Rom",country:"Italien",zone:"Europe/Rome"},
+ {name:"Madrid",country:"Spanien",zone:"Europe/Madrid"},
+ {name:"New York",country:"USA",zone:"America/New_York"},
+ {name:"Los Angeles",country:"USA",zone:"America/Los_Angeles"},
+ {name:"Toronto",country:"Kanada",zone:"America/Toronto"},
+ {name:"Dubai",country:"Vereinigte Arabische Emirate",zone:"Asia/Dubai"},
+ {name:"Tokio",country:"Japan",zone:"Asia/Tokyo"},
+ {name:"Seoul",country:"Südkorea",zone:"Asia/Seoul"},
+ {name:"Shanghai",country:"China",zone:"Asia/Shanghai"},
+ {name:"Sydney",country:"Australien",zone:"Australia/Sydney"},
+ {name:"Auckland",country:"Neuseeland",zone:"Pacific/Auckland"},
+ {name:"Kapstadt",country:"Südafrika",zone:"Africa/Johannesburg"}
+];
+
+let selectedZone=localStorage.getItem("deutschlandUhrZone")||"Europe/Berlin";
+let selectedName=localStorage.getItem("deutschlandUhrCity")||"Dresden";
+let selectedCountry=localStorage.getItem("deutschlandUhrCountry")||"Deutschland";
+
 function refreshPremium(){
  $("premiumStatus").textContent=premium?"✦ PREMIUM AKTIV":"✦ PREMIUM";
  document.querySelectorAll(".nav button").forEach(b=>{
-  const locked=b.dataset.tab!=="home";
   b.textContent=b.textContent.replace(" 🔒","");
-  if(locked&&!premium)b.textContent+=" 🔒";
+  if(b.dataset.tab!=="home"&&!premium)b.textContent+=" 🔒";
  });
+ renderZoneControl();
 }
+function renderZoneControl(){
+ if(premium){
+  $("zonePremium").innerHTML=`
+   <div class="zone-box">
+    <label for="citySelect">✦ PREMIUM · STADT & ZEITZONE ÄNDERN</label>
+    <select id="citySelect" onchange="changeCity(this.value)">
+     ${cities.map(c=>`<option value="${c.zone}|${c.name}|${c.country}" ${c.zone===selectedZone&&c.name===selectedName?"selected":""}>${c.name} · ${c.country}</option>`).join("")}
+    </select>
+    <div class="zone-hint">Die Uhrzeit und das Datum werden automatisch angepasst.</div>
+   </div>`;
+ }else{
+  $("zonePremium").innerHTML=`
+   <div class="locked-zone">
+    <div><strong>🌍 Zeitzone ändern</strong><div class="sub">Stadt und Land auswählen</div></div>
+    <button class="action primary" onclick="openPremium()">🔒 Premium</button>
+   </div>`;
+ }
+}
+function changeCity(value){
+ if(!premium){openPremium();return}
+ const [zone,name,country]=value.split("|");
+ selectedZone=zone;selectedName=name;selectedCountry=country;
+ localStorage.setItem("deutschlandUhrZone",zone);
+ localStorage.setItem("deutschlandUhrCity",name);
+ localStorage.setItem("deutschlandUhrCountry",country);
+ update();
+}
+
 refreshPremium();
 
 for(let i=0;i<60;i++){
- const t=document.createElement("div");t.className="tick"+(i%5===0?" major":"");
- t.style.transform=`translateX(-50%) rotate(${i*6}deg)`;$("ticks").appendChild(t);
+ const t=document.createElement("div");
+ t.className="tick"+(i%5===0?" major":"");
+ t.style.transform=`translateX(-50%) rotate(${i*6}deg)`;
+ $("ticks").appendChild(t);
 }
 for(let i=1;i<=12;i++){
- const n=document.createElement("div");n.className="number";n.textContent=i;
+ const n=document.createElement("div");
+ n.className="number";n.textContent=i;
  const a=(i*30-90)*Math.PI/180;
- n.style.left=(50+39*Math.cos(a))+"%";n.style.top=(50+39*Math.sin(a))+"%";
+ n.style.left=(50+39*Math.cos(a))+"%";
+ n.style.top=(50+39*Math.sin(a))+"%";
  $("numbers").appendChild(n);
 }
 
 function formatTime(date,zone){
- return new Intl.DateTimeFormat("de-DE",{timeZone:zone,hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:$("format").value==="12"}).format(date);
+ return new Intl.DateTimeFormat("de-DE",{
+  timeZone:zone,
+  hour:"2-digit",minute:"2-digit",second:"2-digit",
+  hour12:$("format").value==="12"
+ }).format(date);
 }
-const cities=[["New York","USA","America/New_York"],["London","Großbritannien","Europe/London"],["Paris","Frankreich","Europe/Paris"],["Dubai","VAE","Asia/Dubai"],["Tokio","Japan","Asia/Tokyo"]];
+
+const worldCities=[
+ ["New York","America/New_York"],
+ ["London","Europe/London"],
+ ["Paris","Europe/Paris"],
+ ["Dubai","Asia/Dubai"],
+ ["Tokio","Asia/Tokyo"]
+];
+
 function renderWorld(now){
  if(!$("worldClocks").children.length){
-  cities.forEach(c=>{
-   const el=document.createElement("div");el.className="card";
-   el.innerHTML=`<strong>${c[0]}</strong><div class="sub">${c[1]}</div><div class="city-time"></div>`;
-   el.dataset.zone=c[2];$("worldClocks").appendChild(el);
+  worldCities.forEach(c=>{
+   const el=document.createElement("div");
+   el.className="card";
+   el.innerHTML=`<strong>${c[0]}</strong><div class="city-time"></div>`;
+   el.dataset.zone=c[1];
+   $("worldClocks").appendChild(el);
   });
  }
- document.querySelectorAll("#worldClocks .card").forEach(el=>el.querySelector(".city-time").textContent=formatTime(now,el.dataset.zone));
+ document.querySelectorAll("#worldClocks .card").forEach(el=>{
+  el.querySelector(".city-time").textContent=formatTime(now,el.dataset.zone);
+ });
 }
+
 function update(){
- const now=new Date(),p={};
- new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Berlin",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"}).formatToParts(now).forEach(x=>p[x.type]=x.value);
- const h=Number(p.hour)%24,m=Number(p.minute),s=Number(p.second)+now.getMilliseconds()/1000;
+ const now=new Date();
+ const parts={};
+ new Intl.DateTimeFormat("en-GB",{
+  timeZone:selectedZone,
+  hour:"2-digit",minute:"2-digit",second:"2-digit",
+  hourCycle:"h23"
+ }).formatToParts(now).forEach(x=>parts[x.type]=x.value);
+
+ const h=Number(parts.hour)%24;
+ const m=Number(parts.minute);
+ const s=Number(parts.second)+now.getMilliseconds()/1000;
+
  $("hour").style.transform=`translateX(-50%) rotate(${(h+m/60+s/3600)%12*30}deg)`;
  $("minute").style.transform=`translateX(-50%) rotate(${(m+s/60)*6}deg)`;
  $("second").style.transform=`translateX(-50%) rotate(${s*6}deg)`;
- $("time").textContent=formatTime(now,"Europe/Berlin");
- $("date").textContent=new Intl.DateTimeFormat("de-DE",{timeZone:"Europe/Berlin",weekday:"long",day:"2-digit",month:"long",year:"numeric"}).format(now);
- $("zone").textContent=new Intl.DateTimeFormat("de-DE",{timeZone:"Europe/Berlin",timeZoneName:"long"}).formatToParts(now).find(x=>x.type==="timeZoneName")?.value.toUpperCase()||"DEUTSCHE ZEIT";
+
+ $("time").textContent=formatTime(now,selectedZone);
+ $("date").textContent=new Intl.DateTimeFormat("de-DE",{
+  timeZone:selectedZone,weekday:"long",day:"2-digit",month:"long",year:"numeric"
+ }).format(now);
+
+ $("selectedCity").textContent=selectedName+" · "+selectedCountry;
+ $("zone").textContent=new Intl.DateTimeFormat("de-DE",{
+  timeZone:selectedZone,timeZoneName:"long"
+ }).formatToParts(now).find(x=>x.type==="timeZoneName")?.value.toUpperCase()||"LOKALE ZEIT";
+
  renderWorld(now);
 }
-setInterval(update,100);update();
+setInterval(update,100);
+update();
 
 document.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>{
  if(b.dataset.tab!=="home"&&!premium){openPremium();return}
  document.querySelectorAll(".nav button,.panel").forEach(x=>x.classList.remove("active"));
- b.classList.add("active");$(b.dataset.tab).classList.add("active");
+ b.classList.add("active");
+ $(b.dataset.tab).classList.add("active");
 });
 
 function openPremium(){
@@ -242,8 +365,10 @@ function closePremium(){$("premiumOverlay").classList.remove("show")}
 function outsideClose(e){if(e.target.id==="premiumOverlay")closePremium()}
 function paymentInfo(){alert("PayPal ist noch nicht verbunden. Es wurde keine Zahlung ausgelöst.")}
 function unlockPremium(){
- premium=true;localStorage.setItem("deutschlandUhrPremium","true");
- refreshPremium();$("premiumMessage").textContent="✓ Sie haben erfolgreich Premium freigeschaltet!";
+ premium=true;
+ localStorage.setItem("deutschlandUhrPremium","true");
+ refreshPremium();
+ $("premiumMessage").textContent="✓ Sie haben erfolgreich Premium freigeschaltet!";
  setTimeout(closePremium,1200);
 }
 function cancelPremium(){
@@ -258,32 +383,56 @@ function cancelPremium(){
 
 let swRunning=false,swStart=0,swElapsed=0,swInterval=null,laps=[];
 function swVal(){return swElapsed+(swRunning?performance.now()-swStart:0)}
-function swText(ms){let cs=Math.floor(ms/10)%100,s=Math.floor(ms/1000)%60,m=Math.floor(ms/60000);return `${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}.${String(cs).padStart(2,"0")}`}
+function swText(ms){
+ let cs=Math.floor(ms/10)%100,s=Math.floor(ms/1000)%60,m=Math.floor(ms/60000);
+ return `${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}.${String(cs).padStart(2,"0")}`;
+}
 function drawSW(){$("swDisplay").textContent=swText(swVal())}
 function toggleStopwatch(){
- if(!swRunning){swStart=performance.now();swRunning=true;$("swStart").textContent="Pause";swInterval=setInterval(drawSW,30)}
- else{swElapsed=swVal();swRunning=false;clearInterval(swInterval);$("swStart").textContent="Weiter";drawSW()}
+ if(!swRunning){
+  swStart=performance.now();swRunning=true;
+  $("swStart").textContent="Pause";swInterval=setInterval(drawSW,30);
+ }else{
+  swElapsed=swVal();swRunning=false;clearInterval(swInterval);
+  $("swStart").textContent="Weiter";drawSW();
+ }
 }
 function lap(){
  if(swVal()===0)return;
- laps.push(swVal());$("laps").innerHTML=laps.map((v,i)=>`<div class="card">Runde ${i+1} — ${swText(v)}</div>`).reverse().join("");
+ laps.push(swVal());
+ $("laps").innerHTML=laps.map((v,i)=>`<div class="card">Runde ${i+1} — ${swText(v)}</div>`).reverse().join("");
 }
-function resetStopwatch(){swRunning=false;clearInterval(swInterval);swElapsed=0;laps=[];$("swStart").textContent="Start";$("laps").innerHTML="";drawSW()}
-function showMode(mode){$("stopwatchArea").style.display=mode==="stopwatch"?"block":"none";$("countdownArea").style.display=mode==="countdown"?"block":"none"}
+function resetStopwatch(){
+ swRunning=false;clearInterval(swInterval);swElapsed=0;laps=[];
+ $("swStart").textContent="Start";$("laps").innerHTML="";drawSW();
+}
+function showMode(mode){
+ $("stopwatchArea").style.display=mode==="stopwatch"?"block":"none";
+ $("countdownArea").style.display=mode==="countdown"?"block":"none";
+}
 
 let cdInterval=null,cdEnd=0;
-function cdText(n){n=Math.max(0,Math.ceil(n));return `${String(Math.floor(n/3600)).padStart(2,"0")}:${String(Math.floor(n/60)%60).padStart(2,"0")}:${String(n%60).padStart(2,"0")}`}
+function cdText(n){
+ n=Math.max(0,Math.ceil(n));
+ return `${String(Math.floor(n/3600)).padStart(2,"0")}:${String(Math.floor(n/60)%60).padStart(2,"0")}:${String(n%60).padStart(2,"0")}`;
+}
 function startCountdown(){
  clearInterval(cdInterval);
- const total=Math.max(0,Number($("hours").value))*3600+Math.max(0,Number($("minutes").value))*60+Math.max(0,Number($("seconds").value));
+ const total=Math.max(0,Number($("hours").value))*3600+
+ Math.max(0,Number($("minutes").value))*60+
+ Math.max(0,Number($("seconds").value));
  if(!total){alert("Bitte eine Zeit größer als null eingeben.");return}
  cdEnd=Date.now()+total*1000;
  cdInterval=setInterval(()=>{
-  const left=Math.max(0,(cdEnd-Date.now())/1000);$("cdDisplay").textContent=cdText(left);
+  const left=Math.max(0,(cdEnd-Date.now())/1000);
+  $("cdDisplay").textContent=cdText(left);
   if(left<=0){clearInterval(cdInterval);cdInterval=null;alert("⏰ Dein Countdown ist abgelaufen!")}
  },200);
 }
-function resetCountdown(){clearInterval(cdInterval);cdInterval=null;$("cdDisplay").textContent="00:00:00"}
+function resetCountdown(){
+ clearInterval(cdInterval);cdInterval=null;
+ $("cdDisplay").textContent="00:00:00";
+}
 
 const themes={
  blue:["#203b67","#101b31","#080d19","#77aaff"],
@@ -294,7 +443,8 @@ const themes={
 };
 function setTheme(name){
  if(!premium){openPremium();return}
- const t=themes[name];document.body.style.background=`radial-gradient(ellipse at 50% 0%,${t[0]},${t[1]} 45%,${t[2]})`;
+ const t=themes[name];
+ document.body.style.background=`radial-gradient(ellipse at 50% 0%,${t[0]},${t[1]} 45%,${t[2]})`;
  document.documentElement.style.setProperty("--blue",t[3]);
  document.querySelectorAll(".theme").forEach(x=>x.classList.toggle("selected",x.dataset.theme===name));
  localStorage.setItem("deutschlandUhrTheme",name);
