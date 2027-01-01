@@ -1,212 +1,691 @@
 
-<!-- PREMIUM ZAHLUNGSAUSWAHL -->
-<div id="paymentModal" class="payment-modal">
-  <div class="payment-box">
-    <button class="payment-close" onclick="closePayment()">×</button>
-
-    <div class="payment-icon">👑</div>
-    <h2>Premium freischalten</h2>
-    <p class="payment-subtitle">Deutschland-Uhr Premium Edition</p>
-
-    <div class="payment-price">5,99 €</div>
-    <p class="payment-once">Einmalige Zahlung · Demo</p>
-
-    <button class="payment-option paypal"
-      onclick="demoPayment('PayPal')">
-      <span>🅿</span> Mit PayPal bezahlen
-    </button>
-
-    <button class="payment-option card"
-      onclick="showCardInfo()">
-      <span>💳</span> Mit Kreditkarte bezahlen
-    </button>
-
-    <div id="cardInfo" class="card-info">
-      <div class="card-heading">💳 Kreditkartenzahlung</div>
-      <p>
-        Die sichere Karteneingabe erfolgt später über einen
-        zertifizierten Zahlungsanbieter.
-      </p>
-      <div class="card-brands">VISA · Mastercard</div>
-      <button class="payment-option card"
-        onclick="demoPayment('Kreditkarte')">
-        Weiter zur Demo
-      </button>
-    </div>
-
-    <div id="paymentMessage" class="payment-message"></div>
-
-    <p class="payment-security">
-      🔒 Keine Kartendaten oder PIN werden auf dieser Website
-      abgefragt oder gespeichert.
-    </p>
-  </div>
-</div>
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080d19">
+<title>Deutschland-Uhr | Premium Edition</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
 <style>
-.payment-modal {
-  display:none;
-  position:fixed;
-  inset:0;
-  z-index:9999;
-  background:rgba(0,0,0,.82);
-  backdrop-filter:blur(12px);
-  align-items:center;
-  justify-content:center;
-  padding:20px;
+:root{--gold:#e8bd68;--blue:#83baff;--bg1:#203b67;--bg2:#101b31;--bg3:#070b13}
+*{box-sizing:border-box}
+body{margin:0;padding:20px;min-height:100vh;color:#f4f6ff;font-family:Inter,Arial,sans-serif;background:radial-gradient(ellipse at 50% 0%,var(--bg1),var(--bg2) 45%,var(--bg3))}
+.app{width:min(100%,950px);margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;gap:12px}
+.brand{font-size:20px;font-weight:800}
+.brand small{display:block;color:#91a2bd;font-size:10px;letter-spacing:3px;margin-top:5px}
+button{cursor:pointer;font:inherit}
+.premium-pill{border:1px solid #f5d58b88;border-radius:30px;padding:12px 19px;color:#ffe4a3;font-weight:800;background:linear-gradient(135deg,#59421b,#b88b38,#59421b);box-shadow:0 0 25px #e8bd6820}
+.nav{display:flex;gap:8px;overflow-x:auto;margin-bottom:15px}
+.nav button{white-space:nowrap;padding:12px 15px;border:1px solid #ffffff20;border-radius:12px;background:#ffffff0b;color:#c5d1e4}
+.nav button.active{background:linear-gradient(135deg,#d5a74d,#f2d48e);color:#172033;font-weight:bold}
+.panel{display:none;padding:24px;border:1px solid #ffffff18;border-radius:25px;background:linear-gradient(145deg,#172743ed,#0b1428f5);box-shadow:0 20px 70px #0005}
+.panel.active{display:block}
+h2{margin-top:0}
+.sub{color:#91a2bd;font-size:13px}
+.clock-card{text-align:center;padding:15px}
+.eyebrow{font-size:11px;letter-spacing:5px;color:#9bbcff}
+.city{color:#aabbd8;font-size:14px;margin:12px 0 20px}
+.clock{width:min(70vw,300px);aspect-ratio:1;margin:auto;position:relative;border-radius:50%;background:radial-gradient(circle,#243e67,#0a1428 75%);border:2px solid #86b8ff;box-shadow:0 0 35px #498cff30,inset 0 0 35px #0009;transition:.5s}
+#ticks,#numbers{position:absolute;inset:0;border-radius:50%;pointer-events:none}
+.tick{position:absolute;width:2px;height:8px;left:50%;top:50%;margin:0;background:#7186a8;border-radius:3px;transform-origin:center}
+.tick.major{height:17px;width:3px;background:#e4edff}
+.number{position:absolute;transform:translate(-50%,-50%);font-size:14px;font-weight:bold}
+.hand{position:absolute;left:50%;bottom:50%;transform-origin:50% 100%;border-radius:20px;z-index:4}
+.hour{width:8px;height:24%;background:#e8edf8}
+.minute{width:5px;height:34%;background:#9bc4ff}
+.second{width:2px;height:40%;background:#ff777e}
+.center{position:absolute;left:50%;top:50%;width:14px;height:14px;transform:translate(-50%,-50%);border-radius:50%;background:white;border:3px solid #75a9f7;z-index:7}
+.digital{font-size:clamp(43px,9vw,66px);font-weight:800;letter-spacing:-3px;margin-top:24px;font-variant-numeric:tabular-nums}
+.date{font-size:14px;color:#b5c5e1;margin-top:6px}
+.zone{display:inline-block;margin-top:14px;padding:9px 16px;border-radius:30px;background:#31527c;color:#d5e5ff;font-size:11px}
+.zone-box,.locked-zone{margin:22px auto 0;max-width:370px;padding:16px;border-radius:17px;border:1px solid #d5ad5c55;background:#ffffff08;text-align:left}
+.zone-box label{display:block;font-size:12px;color:#e8c879;font-weight:bold;margin-bottom:9px}
+.zone-box select{width:100%;padding:12px;border-radius:10px;background:#0b1528;color:white;border:1px solid #ffffff30}
+.zone-hint{font-size:11px;color:#91a2bd;margin-top:9px}
+.locked-zone{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.card{background:#ffffff0a;border:1px solid #ffffff18;border-radius:16px;padding:16px}
+.city-time{font-size:20px;font-weight:bold;margin-top:8px}
+.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:15px}
+.action{border:0;border-radius:12px;padding:12px 18px;background:#29466e;color:white;font-weight:bold}
+.action.primary{background:linear-gradient(135deg,#d5a74d,#f2d48e);color:#172033}
+.action.danger{background:#542a35;color:#ffd9df}
+.timer-display{text-align:center;font-size:clamp(40px,10vw,65px);font-weight:bold;margin:25px 0;font-variant-numeric:tabular-nums}
+input,select{background:#0b1528;color:white;border:1px solid #ffffff30;border-radius:9px;padding:10px}
+.section-title{margin:26px 0 12px;color:#e8c879;font-size:12px;font-weight:800;letter-spacing:2px}
+.design-card{padding:18px;border:1px solid #ffffff18;border-radius:17px;background:#ffffff08}
+.design-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px}
+.design-option{min-height:75px;padding:13px;border-radius:13px;background:#0c172a;border:1px solid #ffffff20;color:#e7efff;text-align:left}
+.design-option.selected{border:2px solid #e8bd68;background:#d5a74d15}
+.option-title{display:block;font-weight:700;font-size:13px}
+.option-sub{display:block;font-size:10px;color:#91a2bd;margin-top:6px}
+.preview{padding:22px;text-align:center;border-radius:17px;border:1px solid #ffffff20;background:#091326;margin-top:15px}
+.preview-time{font-size:30px;font-weight:800}
+.overlay{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;padding:18px;background:#02050bd9;backdrop-filter:blur(14px)}
+.overlay.show{display:flex}
+.modal{width:min(100%,410px);position:relative;padding:28px 23px;text-align:center;border-radius:25px;background:linear-gradient(145deg,#1d2b45,#0b1222);border:1px solid #d6ad5b66}
+.close{position:absolute;right:13px;top:12px;width:34px;height:34px;border:0;border-radius:50%;background:#ffffff12;color:white;font-size:21px}
+.crown{font-size:35px;color:#e8bd68}
+.modal h2{color:#e8bd68;margin:8px 0}
+.modal p{color:#aabbd0;font-size:13px;line-height:1.5}
+.price{font-size:42px;font-weight:800;margin:18px 0 0}
+.paypal,.developer,.cancel,.card-pay{width:100%;padding:14px;border-radius:12px;margin-top:12px;font-weight:800}
+.paypal{border:0;background:#ffc439;color:#17202b}
+.developer{background:#302819;color:#ffdf91;border:1px solid #d9b866}
+.cancel{background:#321923;color:#ff9da8;border:1px solid #a84c59}
+.message{font-size:13px;color:#a9e8bd;margin-top:15px;min-height:18px}
+.small{font-size:11px!important;color:#8392aa!important}
+
+/* NEUE KREDITKARTEN-OBERFLÄCHE */
+.card-pay{
+ width:100%;
+ padding:14px;
+ border-radius:12px;
+ margin-top:12px;
+ font-weight:800;
+ background:linear-gradient(135deg,#263d62,#426b9e);
+ color:white;
+ border:1px solid #83baff;
 }
-
-.payment-box {
-  position:relative;
-  width:100%;
-  max-width:410px;
-  padding:32px 25px;
-  border-radius:25px;
-  background:linear-gradient(145deg,#17233d,#080e1d);
-  border:1px solid rgba(255,255,255,.12);
-  box-shadow:0 25px 80px #0009;
-  text-align:center;
-  color:white;
-  animation:paymentIn .3s ease;
+.card-info-text{
+ padding:15px;
+ margin-top:14px;
+ border-radius:13px;
+ background:#101d32;
+ color:#b9c9df;
+ font-size:13px;
+ line-height:1.6;
 }
-
-@keyframes paymentIn {
-  from {opacity:0;transform:translateY(20px) scale(.96)}
-  to {opacity:1;transform:translateY(0) scale(1)}
+.card-brands{
+ margin-top:15px;
+ color:#e8bd68;
+ font-weight:800;
+ font-size:12px;
 }
+footer{text-align:center;color:#7186a8;font-size:11px;padding:20px}
 
-.payment-close {
-  position:absolute;
-  right:17px;
-  top:12px;
-  background:none;
-  border:none;
-  color:#aaa;
-  font-size:29px;
-  cursor:pointer;
+/* PREMIUM 3D UHR */
+.clock.premium-clock{
+ border:3px solid #a9d2ff;
+ background:radial-gradient(circle at 35% 25%,#365987 0%,#1b3456 27%,#0b172b 68%,#050b17 100%);
+ box-shadow:0 0 0 5px #8bc4ff12,0 0 25px #5aaaff70,0 0 65px #398bff35,inset 0 0 0 3px #ffffff12,inset 0 0 65px #438fff24;
+ overflow:hidden;
 }
-
-.payment-icon {font-size:42px}
-
-.payment-box h2 {
-  margin:12px 0 5px;
-  font-size:25px;
-}
-
-.payment-subtitle {
-  color:#9baac5;
-  font-size:13px;
-}
-
-.payment-price {
-  font-size:38px;
-  font-weight:850;
-  color:#f6c95d;
-  margin-top:22px;
-}
-
-.payment-once {
-  color:#9baac5;
-  font-size:12px;
-  margin-bottom:25px;
-}
-
-.payment-option {
-  width:100%;
-  padding:15px;
-  margin:7px 0;
-  border-radius:13px;
-  font-size:15px;
-  font-weight:750;
-  cursor:pointer;
-  transition:.2s;
-}
-
-.payment-option:hover {
-  transform:translateY(-2px);
-  filter:brightness(1.15);
-}
-
-.paypal {
-  background:#ffc439;
-  color:#152b50;
-  border:none;
-}
-
-.card {
-  background:#243653;
-  color:white;
-  border:1px solid #53698d;
-}
-
-.payment-option span {
-  margin-right:9px;
-}
-
-.card-info {
-  display:none;
-  margin-top:18px;
-  padding:17px;
-  border-radius:15px;
-  background:#101a2d;
-  border:1px solid #354969;
-  text-align:left;
-}
-
-.card-heading {
-  font-weight:800;
-  margin-bottom:9px;
-}
-
-.card-info p {
-  color:#b5c3d9;
-  font-size:13px;
-  line-height:1.6;
-}
-
-.card-brands {
-  color:#f6c95d;
-  font-size:12px;
-  font-weight:800;
-  margin:15px 0;
-}
-
-.payment-message {
-  display:none;
-  margin-top:17px;
-  padding:12px;
-  border-radius:12px;
-  background:#173b30;
-  color:#8cf0bd;
-  font-size:13px;
-}
-
-.payment-security {
-  color:#8191ac;
-  font-size:11px;
-  line-height:1.6;
-  margin-top:22px;
+.clock.premium-clock:before{content:"";position:absolute;inset:5px;border-radius:50%;background:linear-gradient(145deg,#ffffff24,transparent 28%,transparent 65%,#6db6ff12),radial-gradient(ellipse at 28% 15%,#ffffff18,transparent 42%);pointer-events:none;z-index:2}
+.clock.premium-clock:after{content:"";position:absolute;inset:13px;border-radius:50%;border:1px solid #b6d9ff65;box-shadow:inset 0 0 12px #80baff30,0 0 12px #80baff25;pointer-events:none;z-index:1}
+.clock.premium-clock .tick{width:2px;height:8px;background:#83baff;opacity:.8;box-shadow:0 0 5px #65aeff70;z-index:3}
+.clock.premium-clock .tick.major{width:4px;height:17px;background:linear-gradient(to bottom,#ffffff,#91c8ff);border-radius:5px;box-shadow:0 0 8px #9dccff,0 0 15px #5baaff70;opacity:1}
+.clock.premium-clock .number{color:#f2f7ff;font-family:Orbitron,Inter,sans-serif;font-size:14px;font-weight:700;text-shadow:0 0 8px #8dc5ff90,0 2px 3px #000;z-index:3}
+.clock.premium-clock .hour{width:10px;height:23%;background:linear-gradient(90deg,#526b8b,#f5f8ff 35%,#dceaff 70%,#7188a8);box-shadow:0 0 8px #b8d9ff80,0 2px 5px #0009}
+.clock.premium-clock .minute{width:7px;height:34%;background:linear-gradient(90deg,#4679ad,#f0f8ff 40%,#8bc6ff 75%,#39699b);box-shadow:0 0 10px #77baffaa,0 2px 5px #0009}
+.clock.premium-clock .second{width:3px;height:40%;background:linear-gradient(90deg,#b34e60,#ff9da9,#e65b72);box-shadow:0 0 12px #ff708c,0 0 22px #ff526d80}
+.clock.premium-clock .second:after{content:"";position:absolute;width:9px;height:9px;left:50%;bottom:-13px;transform:translateX(-50%);border-radius:50%;background:#e8bd68;border:1px solid #fff0bd;box-shadow:0 0 8px #e8bd68}
+.clock.premium-clock .center{width:22px;height:22px;background:radial-gradient(circle at 35% 30%,#fff,#a9d9ff 35%,#3679c7 70%,#173b70);border:3px solid #e7f3ff;box-shadow:0 0 0 4px #76baff25,0 0 18px #65baff,0 0 30px #438fff80;z-index:8}
+.clock.premium-clock .center:after{content:"";position:absolute;left:3px;top:2px;width:5px;height:5px;border-radius:50%;background:white}
+body.premium-ui .clock.premium-clock{animation:clockAura 5s ease-in-out infinite}
+@keyframes clockAura{0%,100%{box-shadow:0 0 0 5px #8bc4ff12,0 0 25px #5aaaff60,0 0 60px #398bff25,inset 0 0 0 3px #ffffff12,inset 0 0 65px #438fff20}50%{box-shadow:0 0 0 5px #8bc4ff20,0 0 35px #5aaaff90,0 0 85px #398bff45,inset 0 0 0 3px #ffffff20,inset 0 0 65px #438fff35}}
+.clock.hand-neon .hour{background:#fff;box-shadow:0 0 15px #fff,0 0 25px #78caff}
+.clock.hand-neon .minute{background:#62d4ff;box-shadow:0 0 16px #62d4ff}
+.clock.hand-neon .second{background:#ff75c3;box-shadow:0 0 14px #ff75c3}
+.clock.hand-gold{border-color:#e8bd68}
+.clock.hand-gold .hour{background:linear-gradient(90deg,#9c702e,#fff0b5,#c18d3d)}
+.clock.hand-gold .minute{background:linear-gradient(90deg,#a77a34,#ffe3a0)}
+.clock.hand-gold .second{background:#fff0b5}
+.clock.hand-gold .center{background:#e8bd68;border-color:#fff0b5}
+body.font-orbitron .digital,body.font-orbitron .timer-display{font-family:Orbitron,sans-serif;letter-spacing:0}
+body.font-space .digital,body.font-space .timer-display{font-family:"Space Grotesk",sans-serif}
+body.font-playfair .digital,body.font-playfair .timer-display{font-family:"Playfair Display",serif}
+body.font-inter .digital,body.font-inter .timer-display{font-family:Inter,sans-serif}
+body.premium-ui .panel{border-color:#e8bd6845;box-shadow:0 20px 70px #0006,0 0 25px #e8bd6810}
+@media(orientation:landscape) and (max-height:600px){
+ body{background:#030303;padding:8px}
+ header,.nav{display:none}
+ #home.panel.active{height:calc(100dvh - 16px);display:flex;flex-direction:column;justify-content:center;align-items:center;border:0;background:#030303}
+ #home .eyebrow,#home .city,#home .clock,#home .zone-box,#home .locked-zone{display:none}
+ #home .digital{font-size:clamp(70px,19vw,180px);color:#ff3445;font-weight:300;letter-spacing:-7px;margin:0}
+ #home .date{font-size:20px;color:#cf777c}
+ #home .zone{background:#2b1014;color:#ed777e}
 }
 </style>
+</head>
+<body>
+<div class="app">
+<header>
+ <div class="brand">◷ Deutschland-Uhr<small>PRECISION TIME</small></div>
+ <button class="premium-pill" onclick="openPremium()" id="premiumStatus">✦ PREMIUM</button>
+</header>
+
+<nav class="nav">
+ <button class="active" data-tab="home">◷ Uhr</button>
+ <button data-tab="world">🌍 Weltzeit 🔒</button>
+ <button data-tab="timer">⏱ Timer 🔒</button>
+ <button data-tab="designs">✦ Designs 🔒</button>
+ <button data-tab="settings">⚙ Einstellungen 🔒</button>
+</nav>
+
+<section class="panel active" id="home">
+ <div class="clock-card">
+  <div class="eyebrow">PRECISION TIME</div>
+  <h2>Weltzeituhr</h2>
+  <div class="city" id="selectedCity">Dresden · Deutschland</div>
+  <div class="clock" id="mainClock">
+   <div id="ticks"></div>
+   <div id="numbers"></div>
+   <div class="hand hour" id="hour"></div>
+   <div class="hand minute" id="minute"></div>
+   <div class="hand second" id="second"></div>
+   <div class="center"></div>
+  </div>
+  <div class="digital" id="time">00:00:00</div>
+  <div class="date" id="date"></div>
+  <div class="zone" id="zone">DEUTSCHE ZEIT</div>
+  <div id="zonePremium"></div>
+ </div>
+</section>
+
+<section class="panel" id="world">
+ <h2>🌍 Weltzeituhr</h2>
+ <p class="sub">Uhrzeiten auf der ganzen Welt.</p>
+ <div class="grid" id="worldClocks"></div>
+</section>
+
+<section class="panel" id="timer">
+ <h2>⏱ Stoppuhr & Countdown</h2>
+ <div class="actions">
+  <button class="action primary" onclick="showMode('stopwatch')">Stoppuhr</button>
+  <button class="action" onclick="showMode('countdown')">Countdown</button>
+ </div>
+ <div id="stopwatchArea">
+  <div class="timer-display" id="swDisplay">00:00.00</div>
+  <div class="actions">
+   <button class="action primary" onclick="toggleStopwatch()" id="swStart">Start</button>
+   <button class="action" onclick="lap()">Runde</button>
+   <button class="action danger" onclick="resetStopwatch()">Zurücksetzen</button>
+  </div>
+  <div id="laps"></div>
+ </div>
+ <div id="countdownArea" style="display:none">
+  <div class="actions">
+   <input id="hours" type="number" min="0" max="99" value="0">
+   <input id="minutes" type="number" min="0" max="59" value="5">
+   <input id="seconds" type="number" min="0" max="59" value="0">
+  </div>
+  <div class="timer-display" id="cdDisplay">00:05:00</div>
+  <div class="actions">
+   <button class="action primary" onclick="startCountdown()">Start</button>
+   <button class="action danger" onclick="resetCountdown()">Zurücksetzen</button>
+  </div>
+ </div>
+</section>
+
+<section class="panel" id="designs">
+ <h2>✦ Premium Design Studio</h2>
+ <p class="sub">Gestalte deine Uhr mit exklusiven Premium-Designs.</p>
+ <div class="section-title">01 · ZEIGER-DESIGN</div>
+ <div class="design-card">
+  <h3>Premium Clock Hands</h3>
+  <p class="sub">Wähle einen neuen Stil für die Zeiger.</p>
+  <div class="design-options">
+   <button class="design-option" data-hand="luxury" onclick="setHandStyle('luxury')"><span class="option-title">💎 Luxury</span><span class="option-sub">Silber und Blau</span></button>
+   <button class="design-option" data-hand="neon" onclick="setHandStyle('neon')"><span class="option-title">⚡ Neon</span><span class="option-sub">Leuchtende Zeiger</span></button>
+   <button class="design-option" data-hand="gold" onclick="setHandStyle('gold')"><span class="option-title">👑 Royal Gold</span><span class="option-sub">Edler Gold-Look</span></button>
+  </div>
+ </div>
+ <div class="section-title">02 · PREMIUM SCHRIFTARTEN</div>
+ <div class="design-card">
+  <h3>Exclusive Typography</h3>
+  <p class="sub">Verändere die Schrift deiner digitalen Uhr und Timer.</p>
+  <div class="design-options">
+   <button class="design-option" data-font="orbitron" onclick="setFontStyle('orbitron')"><span class="option-title">ORBITRON</span><span class="option-sub">Futuristisch</span></button>
+   <button class="design-option" data-font="space" onclick="setFontStyle('space')"><span class="option-title">SPACE</span><span class="option-sub">Modern</span></button>
+   <button class="design-option" data-font="playfair" onclick="setFontStyle('playfair')"><span class="option-title">PLAYFAIR</span><span class="option-sub">Luxus</span></button>
+   <button class="design-option" data-font="inter" onclick="setFontStyle('inter')"><span class="option-title">INTER</span><span class="option-sub">Minimalistisch</span></button>
+  </div>
+ </div>
+ <div class="section-title">03 · LIVE-VORSCHAU</div>
+ <div class="preview">
+  <div class="sub">DEIN AKTUELLES DESIGN</div>
+  <div class="preview-time" id="previewTime">12:45</div>
+  <div class="sub" id="previewLabel">Luxury · Orbitron</div>
+ </div>
+ <div class="actions"><button class="action" onclick="resetDesign()">↺ Standarddesign</button></div>
+</section>
+
+<section class="panel" id="settings">
+ <h2>⚙ Einstellungen</h2>
+ <div class="grid">
+  <div class="card">
+   <label>Zeitformat</label><br>
+   <select id="format" onchange="update()">
+    <option value="24">24 Stunden</option>
+    <option value="12">12 Stunden</option>
+   </select>
+  </div>
+  <div class="card">
+   <label>Uhrgröße</label><br>
+   <select id="fontSize" onchange="changeFont()">
+    <option value="small">Klein</option>
+    <option value="normal" selected>Normal</option>
+    <option value="large">Groß</option>
+   </select>
+  </div>
+  <div class="card">
+   <button class="action primary" onclick="openPremium()">Premium verwalten</button>
+  </div>
+ </div>
+</section>
+
+<footer>DEUTSCHLAND-UHR · PREMIUM EDITION 4.2</footer>
+</div>
+
+<!-- PREMIUM FENSTER -->
+<div class="overlay" id="premiumOverlay" onclick="outsideClose(event)">
+ <section class="modal">
+  <button class="close" onclick="closePremium()">×</button>
+  <div class="crown">♛</div>
+  <h2>Deutschland-Uhr Premium</h2>
+  <p>Schalte exklusive Funktionen und Designs frei.</p>
+  <div class="price">5,99 €</div>
+  <p>Einmaliger Freischaltpreis</p>
+
+  <button class="paypal" onclick="paymentInfo()">Mit PayPal freischalten</button>
+
+  <!-- NEUE KREDITKARTEN-METHODE -->
+  <button class="card-pay" onclick="openCardPayment()">
+   💳 Mit Kreditkarte bezahlen
+  </button>
+
+  <button class="developer" onclick="unlockPremium()">✦ Entwicklerkonto kostenlos freischalten</button>
+  <button class="cancel" onclick="cancelPremium()">Premium kündigen</button>
+  <div class="message" id="premiumMessage"></div>
+  <p class="small">PayPal und Kreditkartenzahlung sind noch nicht verbunden. Es wird kein Geld abgebucht.</p>
+ </section>
+</div>
+
+<!-- KREDITKARTEN-FENSTER -->
+<div class="overlay" id="cardOverlay" onclick="outsideCardClose(event)">
+ <section class="modal">
+  <button class="close" onclick="closeCardPayment()">×</button>
+  <div class="crown">💳</div>
+  <h2>Kreditkartenzahlung</h2>
+  <p>Deutschland-Uhr Premium Edition</p>
+  <div class="price">5,99 €</div>
+
+  <div class="card-info-text">
+   <strong>🔒 Sichere Kartenzahlung</strong>
+   <p>
+    Die Eingabe deiner Kartendaten erfolgt ausschließlich
+    über einen zertifizierten Zahlungsanbieter.
+   </p>
+   <p>
+    Diese Website fragt keine Karten-PIN ab und speichert
+    keine Kartendaten.
+   </p>
+   <div class="card-brands">VISA · MASTERCARD</div>
+  </div>
+
+  <button class="card-pay" onclick="cardPaymentInfo()">
+   Weiter zur Zahlung
+  </button>
+  <div class="message" id="cardMessage"></div>
+ </section>
+</div>
 
 <script>
-function openPayment() {
-  document.getElementById("paymentModal").style.display = "flex";
+const $=id=>document.getElementById(id);
+let premium=localStorage.getItem("deutschlandUhrPremium")==="true";
+let selectedZone=localStorage.getItem("deutschlandUhrZone")||"Europe/Berlin";
+let selectedName=localStorage.getItem("deutschlandUhrCity")||"Dresden";
+let selectedCountry=localStorage.getItem("deutschlandUhrCountry")||"Deutschland";
+let handStyle=localStorage.getItem("deutschlandUhrHands")||"luxury";
+let fontStyle=localStorage.getItem("deutschlandUhrFont")||"orbitron";
+
+/* UHR-STRICHE */
+function createClockTicks(){
+ const clock=$("mainClock");
+ const ticks=$("ticks");
+ if(!clock||!ticks)return;
+ ticks.innerHTML="";
+ const radius=clock.clientWidth/2;
+ for(let i=0;i<60;i++){
+  const major=i%5===0;
+  const length=major?17:8;
+  const t=document.createElement("div");
+  t.className="tick"+(major?" major":"");
+  const angle=i*Math.PI/30-Math.PI/2;
+  const distance=radius-length/2-5;
+  const x=radius+Math.cos(angle)*distance;
+  const y=radius+Math.sin(angle)*distance;
+  t.style.left=x+"px";
+  t.style.top=y+"px";
+  t.style.transform=`translate(-50%,-50%) rotate(${i*6}deg)`;
+  ticks.appendChild(t);
+ }
+}
+createClockTicks();
+if("ResizeObserver" in window){
+ new ResizeObserver(createClockTicks).observe($("mainClock"));
+}else{
+ window.addEventListener("resize",createClockTicks);
 }
 
-function closePayment() {
-  document.getElementById("paymentModal").style.display = "none";
+for(let i=1;i<=12;i++){
+ const n=document.createElement("div");
+ n.className="number";
+ n.textContent=i;
+ const a=(i*30-90)*Math.PI/180;
+ n.style.left=(50+39*Math.cos(a))+"%";
+ n.style.top=(50+39*Math.sin(a))+"%";
+ $("numbers").appendChild(n);
 }
 
-function showCardInfo() {
-  document.getElementById("cardInfo").style.display = "block";
-  document.getElementById("paymentMessage").style.display = "none";
+const cities=[
+ ["Dresden","Deutschland","Europe/Berlin"],
+ ["Berlin","Deutschland","Europe/Berlin"],
+ ["Hamburg","Deutschland","Europe/Berlin"],
+ ["München","Deutschland","Europe/Berlin"],
+ ["London","Großbritannien","Europe/London"],
+ ["Paris","Frankreich","Europe/Paris"],
+ ["Rom","Italien","Europe/Rome"],
+ ["Madrid","Spanien","Europe/Madrid"],
+ ["New York","USA","America/New_York"],
+ ["Los Angeles","USA","America/Los_Angeles"],
+ ["Toronto","Kanada","America/Toronto"],
+ ["Dubai","Vereinigte Arabische Emirate","Asia/Dubai"],
+ ["Tokio","Japan","Asia/Tokyo"],
+ ["Seoul","Südkorea","Asia/Seoul"],
+ ["Shanghai","China","Asia/Shanghai"],
+ ["Sydney","Australien","Australia/Sydney"],
+ ["Auckland","Neuseeland","Pacific/Auckland"],
+ ["Kapstadt","Südafrika","Africa/Johannesburg"]
+];
+
+function renderZoneControl(){
+ $("zonePremium").innerHTML=premium?
+ `<div class="zone-box">
+  <label for="citySelect">✦ PREMIUM · STADT & ZEITZONE ÄNDERN</label>
+  <select id="citySelect" onchange="changeCity(this.value)">
+   ${cities.map(c=>`<option value="${c[2]}|${c[0]}|${c[1]}" ${c[2]===selectedZone&&c[0]===selectedName?"selected":""}>${c[0]} · ${c[1]}</option>`).join("")}
+  </select>
+  <div class="zone-hint">Die Uhrzeit und das Datum werden automatisch angepasst.</div>
+ </div>`:
+ `<div class="locked-zone">
+  <div><strong>🌍 Zeitzone ändern</strong><div class="sub">Stadt und Land auswählen</div></div>
+  <button class="action primary" onclick="openPremium()">🔒 Premium</button>
+ </div>`;
 }
 
-function demoPayment(method) {
-  const message = document.getElementById("paymentMessage");
-  message.style.display = "block";
-  message.textContent =
-    method + " ist noch nicht verbunden. Es wurde keine Zahlung ausgelöst.";
+function changeCity(v){
+ if(!premium)return openPremium();
+ [selectedZone,selectedName,selectedCountry]=v.split("|");
+ localStorage.setItem("deutschlandUhrZone",selectedZone);
+ localStorage.setItem("deutschlandUhrCity",selectedName);
+ localStorage.setItem("deutschlandUhrCountry",selectedCountry);
+ update();
 }
+
+function formatTime(d,z){
+ return new Intl.DateTimeFormat("de-DE",{
+  timeZone:z,
+  hour:"2-digit",
+  minute:"2-digit",
+  second:"2-digit",
+  hour12:$("format").value==="12"
+ }).format(d);
+}
+
+const worldCities=[
+ ["New York","America/New_York"],
+ ["London","Europe/London"],
+ ["Paris","Europe/Paris"],
+ ["Dubai","Asia/Dubai"],
+ ["Tokio","Asia/Tokyo"]
+];
+
+function renderWorld(now){
+ if(!$("worldClocks").children.length){
+  worldCities.forEach(c=>{
+   const el=document.createElement("div");
+   el.className="card";
+   el.innerHTML=`<strong>${c[0]}</strong><div class="city-time"></div>`;
+   el.dataset.zone=c[1];
+   $("worldClocks").appendChild(el);
+  });
+ }
+ document.querySelectorAll("#worldClocks .card").forEach(el=>{
+  el.querySelector(".city-time").textContent=formatTime(now,el.dataset.zone);
+ });
+}
+
+function update(){
+ const now=new Date(),p={};
+ new Intl.DateTimeFormat("en-GB",{
+  timeZone:selectedZone,
+  hour:"2-digit",
+  minute:"2-digit",
+  second:"2-digit",
+  hourCycle:"h23"
+ }).formatToParts(now).forEach(x=>p[x.type]=x.value);
+
+ const h=Number(p.hour)%24,m=Number(p.minute),s=Number(p.second)+now.getMilliseconds()/1000;
+ $("hour").style.transform=`translateX(-50%) rotate(${(h+m/60+s/3600)%12*30}deg)`;
+ $("minute").style.transform=`translateX(-50%) rotate(${(m+s/60)*6}deg)`;
+ $("second").style.transform=`translateX(-50%) rotate(${s*6}deg)`;
+ $("time").textContent=formatTime(now,selectedZone);
+ $("date").textContent=new Intl.DateTimeFormat("de-DE",{
+  timeZone:selectedZone,
+  weekday:"long",
+  day:"2-digit",
+  month:"long",
+  year:"numeric"
+ }).format(now);
+ $("selectedCity").textContent=selectedName+" · "+selectedCountry;
+ $("zone").textContent=new Intl.DateTimeFormat("de-DE",{
+  timeZone:selectedZone,
+  timeZoneName:"long"
+ }).formatToParts(now).find(x=>x.type==="timeZoneName")?.value.toUpperCase()||"LOKALE ZEIT";
+ $("previewTime").textContent=new Intl.DateTimeFormat("de-DE",{
+  timeZone:selectedZone,
+  hour:"2-digit",
+  minute:"2-digit",
+  hour12:$("format").value==="12"
+ }).format(now);
+ renderWorld(now);
+}
+
+setInterval(update,50);
+update();
+
+function applyDesign(){
+ const clock=$("mainClock");
+ clock.classList.remove("premium-clock","hand-luxury","hand-neon","hand-gold");
+ document.body.classList.remove("font-orbitron","font-space","font-playfair","font-inter","premium-ui");
+ if(premium){
+  clock.classList.add("premium-clock","hand-"+handStyle);
+  document.body.classList.add("font-"+fontStyle,"premium-ui");
+ }
+ document.querySelectorAll("[data-hand]").forEach(b=>b.classList.toggle("selected",premium&&b.dataset.hand===handStyle));
+ document.querySelectorAll("[data-font]").forEach(b=>b.classList.toggle("selected",premium&&b.dataset.font===fontStyle));
+ $("previewLabel").textContent=(premium?handStyle:"Standard")+" · "+(premium?fontStyle:"Standard");
+}
+
+function refreshPremium(){
+ $("premiumStatus").textContent=premium?"✦ PREMIUM AKTIV":"✦ PREMIUM";
+ document.querySelectorAll(".nav button").forEach(b=>{
+  b.textContent=b.textContent.replace(" 🔒","");
+  if(b.dataset.tab!=="home"&&!premium)b.textContent+=" 🔒";
+ });
+ renderZoneControl();
+ applyDesign();
+ createClockTicks();
+}
+
+document.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>{
+ if(b.dataset.tab!=="home"&&!premium){
+  openPremium();
+  return;
+ }
+ document.querySelectorAll(".nav button,.panel").forEach(x=>x.classList.remove("active"));
+ b.classList.add("active");
+ $(b.dataset.tab).classList.add("active");
+});
+
+function openPremium(){
+ $("premiumMessage").textContent=premium?"✓ Premium ist bereits freigeschaltet!":"";
+ $("premiumOverlay").classList.add("show");
+}
+function closePremium(){
+ $("premiumOverlay").classList.remove("show");
+}
+function outsideClose(e){
+ if(e.target.id==="premiumOverlay")closePremium();
+}
+function paymentInfo(){
+ alert("PayPal ist noch nicht verbunden. Es wurde keine Zahlung ausgelöst.");
+}
+
+/* KREDITKARTEN-FUNKTIONEN */
+function openCardPayment(){
+ $("cardMessage").textContent="";
+ $("cardOverlay").classList.add("show");
+}
+function closeCardPayment(){
+ $("cardOverlay").classList.remove("show");
+}
+function outsideCardClose(e){
+ if(e.target.id==="cardOverlay")closeCardPayment();
+}
+function cardPaymentInfo(){
+ $("cardMessage").textContent=
+ "Der sichere Kreditkartenanbieter ist noch nicht verbunden. Es wurde keine Zahlung ausgelöst.";
+}
+
+function unlockPremium(){
+ premium=true;
+ localStorage.setItem("deutschlandUhrPremium","true");
+ refreshPremium();
+ $("premiumMessage").textContent="✓ Sie haben erfolgreich Premium freigeschaltet!";
+ setTimeout(closePremium,1200);
+}
+
+function cancelPremium(){
+ if(!premium){
+  alert("Premium ist momentan nicht freigeschaltet.");
+  return;
+ }
+ if(!confirm("Möchtest du Premium wirklich deaktivieren?"))return;
+ premium=false;
+ localStorage.removeItem("deutschlandUhrPremium");
+ refreshPremium();
+ $("premiumMessage").textContent="Premium wurde deaktiviert.";
+ setTimeout(closePremium,1200);
+}
+
+function setHandStyle(s){
+ if(!premium)return openPremium();
+ handStyle=s;
+ localStorage.setItem("deutschlandUhrHands",s);
+ applyDesign();
+}
+function setFontStyle(s){
+ if(!premium)return openPremium();
+ fontStyle=s;
+ localStorage.setItem("deutschlandUhrFont",s);
+ applyDesign();
+}
+function resetDesign(){
+ if(!premium)return openPremium();
+ handStyle="luxury";
+ fontStyle="orbitron";
+ localStorage.setItem("deutschlandUhrHands",handStyle);
+ localStorage.setItem("deutschlandUhrFont",fontStyle);
+ applyDesign();
+}
+function changeFont(){
+ const v=$("fontSize").value;
+ $("time").style.fontSize=v==="small"?"42px":v==="large"?"76px":"clamp(43px,9vw,66px)";
+}
+
+/* STOPPUHR */
+let swRunning=false,swStart=0,swElapsed=0,swInterval=null,laps=[];
+function swVal(){
+ return swElapsed+(swRunning?performance.now()-swStart:0);
+}
+function swText(ms){
+ let cs=Math.floor(ms/10)%100,s=Math.floor(ms/1000)%60,m=Math.floor(ms/60000);
+ return `${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}.${String(cs).padStart(2,"0")}`;
+}
+function drawSW(){
+ $("swDisplay").textContent=swText(swVal());
+}
+function toggleStopwatch(){
+ if(!swRunning){
+  swStart=performance.now();
+  swRunning=true;
+  $("swStart").textContent="Pause";
+  swInterval=setInterval(drawSW,30);
+ }else{
+  swElapsed=swVal();
+  swRunning=false;
+  clearInterval(swInterval);
+  $("swStart").textContent="Weiter";
+  drawSW();
+ }
+}
+function lap(){
+ if(swVal()===0)return;
+ laps.push(swVal());
+ $("laps").innerHTML=laps.map((v,i)=>`<div class="card">Runde ${i+1} — ${swText(v)}</div>`).reverse().join("");
+}
+function resetStopwatch(){
+ swRunning=false;
+ clearInterval(swInterval);
+ swElapsed=0;
+ laps=[];
+ $("swStart").textContent="Start";
+ $("laps").innerHTML="";
+ drawSW();
+}
+function showMode(m){
+ $("stopwatchArea").style.display=m==="stopwatch"?"block":"none";
+ $("countdownArea").style.display=m==="countdown"?"block":"none";
+}
+
+/* COUNTDOWN */
+let cdInterval=null,cdEnd=0;
+function cdText(n){
+ n=Math.max(0,Math.ceil(n));
+ return `${String(Math.floor(n/3600)).padStart(2,"0")}:${String(Math.floor(n/60)%60).padStart(2,"0")}:${String(n%60).padStart(2,"0")}`;
+}
+function startCountdown(){
+ clearInterval(cdInterval);
+ const total=Math.max(0,Number($("hours").value))*3600+
+  Math.max(0,Number($("minutes").value))*60+
+  Math.max(0,Number($("seconds").value));
+ if(!total)return alert("Bitte eine Zeit größer als null eingeben.");
+ cdEnd=Date.now()+total*1000;
+ cdInterval=setInterval(()=>{
+  const left=Math.max(0,(cdEnd-Date.now())/1000);
+  $("cdDisplay").textContent=cdText(left);
+  if(left<=0){
+   clearInterval(cdInterval);
+   cdInterval=null;
+   alert("⏰ Dein Countdown ist abgelaufen!");
+  }
+ },200);
+}
+function resetCountdown(){
+ clearInterval(cdInterval);
+ cdInterval=null;
+ $("cdDisplay").textContent="00:00:00";
+}
+
+refreshPremium();
+drawSW();
 </script>
+</body>
+</html>
