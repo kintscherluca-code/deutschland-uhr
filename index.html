@@ -9,245 +9,136 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Deutschland-Uhr">
 <title>Deutschland-Uhr Premium</title>
-
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;min-height:100vh;min-height:100dvh;
- display:grid;place-items:center;padding:20px;
- font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
- color:#f3f6ff;
- background:radial-gradient(ellipse at 50% 10%,#203b67,#101b31 38%,#070b14);
-}
-.app{
- width:min(100%,460px);padding:27px 25px;text-align:center;
- border:1px solid #ffffff20;border-radius:32px;
- background:linear-gradient(145deg,#172743ed,#0b1428f5);
- box-shadow:0 25px 90px #0009;
-}
+body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:20px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#f3f6ff;background:radial-gradient(ellipse at 50% 10%,#203b67,#101b31 38%,#070b14)}
+.app{width:min(100%,460px);padding:27px 25px;text-align:center;border:1px solid #ffffff20;border-radius:32px;background:linear-gradient(145deg,#172743ed,#0b1428f5);box-shadow:0 25px 90px #0009}
 .premium-top{margin:0 auto 17px}
-.premium-button{
- border:1px solid #f5d58b88;border-radius:30px;
- padding:11px 25px;color:#ffe4a3;font-weight:800;
- letter-spacing:2px;cursor:pointer;
- background:linear-gradient(135deg,#59421b,#b88b38,#59421b);
- box-shadow:0 0 25px #e9bd5730;
- transition:.25s;
-}
+.premium-button{border:1px solid #f5d58b88;border-radius:30px;padding:11px 25px;color:#ffe4a3;font-weight:800;letter-spacing:2px;cursor:pointer;background:linear-gradient(135deg,#59421b,#b88b38,#59421b);box-shadow:0 0 25px #e9bd5730;transition:.25s}
 .premium-button:hover{transform:translateY(-2px);box-shadow:0 0 32px #e9bd5760}
 .eyebrow{font-size:11px;letter-spacing:5px;color:#9bbcff;font-weight:700}
 h1{font-size:30px;letter-spacing:-1px;margin:12px 0 5px}
 .city{color:#aabbd8;font-size:14px;margin-bottom:28px}
-.clock{
- width:min(72vw,300px);aspect-ratio:1;margin:auto;position:relative;
- border-radius:50%;background:radial-gradient(circle at 50% 45%,#1d355b,#0b1426 72%);
- border:2px solid #8ebaff;
- box-shadow:0 0 0 7px #8ebaff0c,0 0 40px #498cff25,inset 0 0 35px #0009;
-}
-.tick{position:absolute;left:50%;top:0;width:2px;height:8px;
- margin-left:-1px;background:#7186a8;transform-origin:50% calc(min(36vw,150px))}
+.clock{width:min(72vw,300px);aspect-ratio:1;margin:auto;position:relative;border-radius:50%;background:radial-gradient(circle at 50% 45%,#1d355b,#0b1426 72%);border:2px solid #8ebaff;box-shadow:0 0 0 7px #8ebaff0c,0 0 40px #498cff25,inset 0 0 35px #0009}
+.tick{position:absolute;left:50%;top:0;width:2px;height:8px;margin-left:-1px;background:#7186a8;transform-origin:50% calc(min(36vw,150px))}
 .tick.major{width:3px;height:15px;margin-left:-1.5px;background:#e4edff}
 .number{position:absolute;transform:translate(-50%,-50%);font-size:14px;font-weight:700;color:#e4edff}
 .hand{position:absolute;left:50%;bottom:50%;transform-origin:50% 100%;border-radius:20px;z-index:3}
 .hour{width:8px;height:24%;background:linear-gradient(to right,#b9c9e6,#fff,#a9bad8)}
 .minute{width:5px;height:34%;background:linear-gradient(to right,#7ba7ed,#d8e8ff,#7ba7ed)}
 .second{width:2px;height:40%;background:#55a5ff;box-shadow:0 0 9px #55a5ff}
-.center{position:absolute;left:50%;top:50%;width:15px;height:15px;
- transform:translate(-50%,-50%);border-radius:50%;background:#fff;
- border:3px solid #75a9f7;z-index:5}
-.digital{margin-top:27px;font-size:clamp(43px,11vw,59px);font-weight:700;
- letter-spacing:-2px;font-variant-numeric:tabular-nums}
+.center{position:absolute;left:50%;top:50%;width:15px;height:15px;transform:translate(-50%,-50%);border-radius:50%;background:#fff;border:3px solid #75a9f7;z-index:5}
+.digital{margin-top:27px;font-size:clamp(43px,11vw,59px);font-weight:700;letter-spacing:-2px;font-variant-numeric:tabular-nums}
 .date{color:#b5c5e1;margin-top:5px;font-size:15px}
-.zone{display:inline-block;margin-top:21px;padding:10px 17px;border-radius:30px;
- background:#31527c;color:#d5e5ff;font-size:11px}
+.zone{display:inline-block;margin-top:21px;padding:10px 17px;border-radius:30px;background:#31527c;color:#d5e5ff;font-size:11px}
 .footer{margin-top:20px;font-size:11px;color:#7186a8}
-
-/* PREMIUM FENSTER */
-.overlay{
- position:fixed;inset:0;z-index:20;display:none;
- align-items:center;justify-content:center;padding:18px;
- background:#02050bd9;backdrop-filter:blur(14px);
-}
+.overlay{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;padding:18px;background:#02050bd9;backdrop-filter:blur(14px)}
 .overlay.show{display:flex;animation:fade .2s ease}
-.modal{
- width:min(100%,410px);position:relative;padding:28px 23px;
- text-align:center;border-radius:27px;
- background:linear-gradient(145deg,#1d2b45,#0b1222);
- border:1px solid #d6ad5b66;
- box-shadow:0 25px 90px #000b,0 0 35px #d4a84b18;
- animation:pop .25s ease;
-}
+.modal{width:min(100%,410px);position:relative;padding:28px 23px;text-align:center;border-radius:27px;background:linear-gradient(145deg,#1d2b45,#0b1222);border:1px solid #d6ad5b66;box-shadow:0 25px 90px #000b,0 0 35px #d4a84b18;animation:pop .25s ease}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 @keyframes pop{from{transform:scale(.94)}to{transform:scale(1)}}
-.close{
- position:absolute;right:15px;top:13px;width:34px;height:34px;
- border:0;border-radius:50%;background:#ffffff12;color:white;
- font-size:21px;cursor:pointer;
-}
+.close{position:absolute;right:15px;top:13px;width:34px;height:34px;border:0;border-radius:50%;background:#ffffff12;color:white;font-size:21px;cursor:pointer}
 .crown{font-size:35px;color:#f5d58b}
 .modal h2{color:#f5d58b;font-size:26px;margin:8px 0}
 .subtitle{color:#aabbd0;font-size:13px;line-height:1.5}
 .price{font-size:43px;font-weight:800;color:#fff;margin:20px 0 3px}
 .once{font-size:12px;color:#9eacc4}
-.paypal{
- width:100%;margin-top:22px;padding:15px;border:0;border-radius:13px;
- background:#ffc439;color:#17202b;font-weight:800;font-size:15px;cursor:pointer;
-}
-.developer{
- width:100%;margin-top:12px;padding:14px;border-radius:13px;
- border:1px solid #d9b866;background:#2c281d;color:#f5d58b;
- font-weight:750;font-size:14px;cursor:pointer;
-}
+.paypal{width:100%;margin-top:22px;padding:15px;border:0;border-radius:13px;background:#ffc439;color:#17202b;font-weight:800;font-size:15px;cursor:pointer}
+.developer{width:100%;margin-top:12px;padding:14px;border-radius:13px;border:1px solid #d9b866;background:#2c281d;color:#f5d58b;font-weight:750;font-size:14px;cursor:pointer}
 .small{font-size:11px;color:#8392aa;margin-top:17px;line-height:1.5}
-.login-title{color:#f5d58b;margin:5px 0 8px}
-.field{
- width:100%;padding:14px;margin-top:12px;border-radius:11px;
- border:1px solid #53627a;background:#0a1221;color:white;
- font-size:15px;outline:none;
-}
-.field:focus{border-color:#e4bd70}
-.login-button{
- width:100%;padding:14px;margin-top:17px;border:0;border-radius:12px;
- background:linear-gradient(135deg,#80602c,#e1bb70);
- color:#17130b;font-weight:800;font-size:15px;cursor:pointer;
-}
-.message{font-size:13px;color:#f5d58b;margin-top:13px;min-height:18px}
-
-/* QUERFORMAT */
+.message{font-size:13px;color:#a9e8bd;margin-top:13px;min-height:18px}
 @media(orientation:landscape) and (max-height:600px){
- body{background:#030303;padding:12px}
- .app{width:100%;max-width:none;height:calc(100dvh - 24px);
- display:flex;flex-direction:column;align-items:center;justify-content:center;
- border:0;border-radius:0;background:#030303;box-shadow:none;padding:10px}
- .premium-top,.eyebrow,.city,.clock,.footer,h1{display:none}
- .digital{margin:0;font-size:clamp(75px,19vw,190px);line-height:1;
- letter-spacing:-8px;color:#ff3445;text-shadow:0 0 15px #ff253655,0 0 55px #ff253622;font-weight:300}
- .date{margin-top:20px;font-size:clamp(15px,3vw,25px);color:#c66c73;letter-spacing:2px}
- .zone{margin-top:22px;background:#2b1014;color:#ed777e;border:1px solid #6c252b}
+body{background:#030303;padding:12px}
+.app{width:100%;max-width:none;height:calc(100dvh - 24px);display:flex;flex-direction:column;align-items:center;justify-content:center;border:0;border-radius:0;background:#030303;box-shadow:none;padding:10px}
+.premium-top,.eyebrow,.city,.clock,.footer,h1{display:none}
+.digital{margin:0;font-size:clamp(75px,19vw,190px);line-height:1;letter-spacing:-8px;color:#ff3445;text-shadow:0 0 15px #ff253655,0 0 55px #ff253622;font-weight:300}
+.date{margin-top:20px;font-size:clamp(15px,3vw,25px);color:#c66c73;letter-spacing:2px}
+.zone{margin-top:22px;background:#2b1014;color:#ed777e;border:1px solid #6c252b}
 }
 </style>
 </head>
-
 <body>
 <main class="app">
-
- <div class="premium-top">
-  <button class="premium-button" onclick="openPremium()">✦ PREMIUM ✦</button>
- </div>
-
- <div class="eyebrow">PRECISION TIME</div>
- <h1>Deutschland-Uhr</h1>
- <div class="city">Dresden · Deutschland</div>
-
- <div class="clock">
-  <div id="ticks"></div><div id="numbers"></div>
-  <div class="hand hour" id="hour"></div>
-  <div class="hand minute" id="minute"></div>
-  <div class="hand second" id="second"></div>
-  <div class="center"></div>
- </div>
-
- <div class="digital" id="time">00:00:00</div>
- <div class="date" id="date"></div>
- <div class="zone" id="zone">DEUTSCHE ZEIT</div>
- <div class="footer">EUROPE / BERLIN · AUTOMATISCHE ZEITUMSTELLUNG</div>
+<div class="premium-top">
+<button class="premium-button" onclick="openPremium()">✦ PREMIUM ✦</button>
+</div>
+<div class="eyebrow">PRECISION TIME</div>
+<h1>Deutschland-Uhr</h1>
+<div class="city">Dresden · Deutschland</div>
+<div class="clock">
+<div id="ticks"></div><div id="numbers"></div>
+<div class="hand hour" id="hour"></div>
+<div class="hand minute" id="minute"></div>
+<div class="hand second" id="second"></div>
+<div class="center"></div>
+</div>
+<div class="digital" id="time">00:00:00</div>
+<div class="date" id="date"></div>
+<div class="zone" id="zone">DEUTSCHE ZEIT</div>
+<div class="footer">EUROPE / BERLIN · AUTOMATISCHE ZEITUMSTELLUNG</div>
 </main>
 
-<!-- PREMIUM FENSTER -->
 <div class="overlay" id="premiumOverlay" onclick="outsideClose(event,'premiumOverlay')">
- <section class="modal">
-  <button class="close" onclick="closeModal('premiumOverlay')">×</button>
-  <div class="crown">♛</div>
-  <h2>Deutschland-Uhr Premium</h2>
-  <div class="subtitle">Schalte das Premium-Erlebnis frei.</div>
-  <div class="price">5,99 €</div>
-  <div class="once">Einmaliger Freischaltpreis</div>
-  <button class="paypal" onclick="paymentInfo()">Mit PayPal freischalten</button>
-  <button class="developer" onclick="openLogin()">✦ Entwicklerkonto kostenlos freischalten</button>
-  <div class="small">Die Zahlung ist noch nicht eingerichtet. Es wird aktuell kein Geld abgebucht.</div>
- </section>
-</div>
-
-<!-- ENTWICKLER LOGIN -->
-<div class="overlay" id="loginOverlay" onclick="outsideClose(event,'loginOverlay')">
- <section class="modal">
-  <button class="close" onclick="closeModal('loginOverlay')">×</button>
-  <div class="crown">♛</div>
-  <h2 class="login-title">Entwicklerkonto</h2>
-  <div class="subtitle">Melde dich mit deinem Entwicklerzugang an.</div>
-  <input class="field" id="username" autocomplete="username" placeholder="Benutzername">
-  <input class="field" id="password" type="password" autocomplete="current-password" placeholder="Passwort">
-  <button class="login-button" onclick="developerLogin()">Anmelden</button>
-  <div class="message" id="loginMessage"></div>
-  <div class="small">Die sichere Anmeldung muss noch mit einem geschützten Server verbunden werden.</div>
- </section>
+<section class="modal">
+<button class="close" onclick="closeModal('premiumOverlay')">×</button>
+<div class="crown">♛</div>
+<h2>Deutschland-Uhr Premium</h2>
+<div class="subtitle">Schalte das Premium-Erlebnis frei.</div>
+<div class="price">5,99 €</div>
+<div class="once">Einmaliger Freischaltpreis</div>
+<button class="paypal" onclick="paymentInfo()">Mit PayPal freischalten</button>
+<button class="developer" onclick="unlockPremium()">✦ Entwicklerkonto kostenlos freischalten</button>
+<div class="message" id="premiumMessage" aria-live="polite"></div>
+<div class="small">Die Zahlung ist noch nicht eingerichtet. Es wird aktuell kein Geld abgebucht.</div>
+</section>
 </div>
 
 <script>
 const $=id=>document.getElementById(id);
-
 for(let i=0;i<60;i++){
- const t=document.createElement("div");
- t.className="tick"+(i%5===0?" major":"");
- t.style.transform=`translateX(-50%) rotate(${i*6}deg)`;
- $("ticks").appendChild(t);
+const t=document.createElement("div");
+t.className="tick"+(i%5===0?" major":"");
+t.style.transform=`translateX(-50%) rotate(${i*6}deg)`;
+$("ticks").appendChild(t);
 }
 for(let i=1;i<=12;i++){
- const n=document.createElement("div");
- n.className="number";n.textContent=i;
- const a=(i*30-90)*Math.PI/180;
- n.style.left=(50+39*Math.cos(a))+"%";
- n.style.top=(50+39*Math.sin(a))+"%";
- $("numbers").appendChild(n);
+const n=document.createElement("div");
+n.className="number";n.textContent=i;
+const a=(i*30-90)*Math.PI/180;
+n.style.left=(50+39*Math.cos(a))+"%";
+n.style.top=(50+39*Math.sin(a))+"%";
+$("numbers").appendChild(n);
 }
-
-const tf=new Intl.DateTimeFormat("de-DE",{
- timeZone:"Europe/Berlin",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false
-});
-const df=new Intl.DateTimeFormat("de-DE",{
- timeZone:"Europe/Berlin",weekday:"long",day:"2-digit",month:"long",year:"numeric"
-});
-const zf=new Intl.DateTimeFormat("de-DE",{
- timeZone:"Europe/Berlin",timeZoneName:"long"
-});
-
+const tf=new Intl.DateTimeFormat("de-DE",{timeZone:"Europe/Berlin",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false});
+const df=new Intl.DateTimeFormat("de-DE",{timeZone:"Europe/Berlin",weekday:"long",day:"2-digit",month:"long",year:"numeric"});
+const zf=new Intl.DateTimeFormat("de-DE",{timeZone:"Europe/Berlin",timeZoneName:"long"});
 function update(){
- const now=new Date();
- const parts=new Intl.DateTimeFormat("en-GB",{
-  timeZone:"Europe/Berlin",hour:"2-digit",minute:"2-digit",
-  second:"2-digit",hourCycle:"h23"
- }).formatToParts(now);
- const p={};parts.forEach(x=>p[x.type]=x.value);
- const h=Number(p.hour)%24,m=Number(p.minute),s=Number(p.second);
- const sec=s+now.getMilliseconds()/1000;
- const min=m+sec/60,hrs=h+min/60;
- $("hour").style.transform=`translateX(-50%) rotate(${hrs%12*30}deg)`;
- $("minute").style.transform=`translateX(-50%) rotate(${min*6}deg)`;
- $("second").style.transform=`translateX(-50%) rotate(${sec*6}deg)`;
- $("time").textContent=tf.format(now);
- $("date").textContent=df.format(now);
- const z=zf.formatToParts(now).find(x=>x.type==="timeZoneName");
- $("zone").textContent=z?z.value.toUpperCase():"DEUTSCHE ZEIT";
+const now=new Date();
+const parts=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Berlin",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"}).formatToParts(now);
+const p={};parts.forEach(x=>p[x.type]=x.value);
+const h=Number(p.hour)%24,m=Number(p.minute),s=Number(p.second);
+const sec=s+now.getMilliseconds()/1000;
+const min=m+sec/60,hrs=h+min/60;
+$("hour").style.transform=`translateX(-50%) rotate(${hrs%12*30}deg)`;
+$("minute").style.transform=`translateX(-50%) rotate(${min*6}deg)`;
+$("second").style.transform=`translateX(-50%) rotate(${sec*6}deg)`;
+$("time").textContent=tf.format(now);
+$("date").textContent=df.format(now);
+const z=zf.formatToParts(now).find(x=>x.type==="timeZoneName");
+$("zone").textContent=z?z.value.toUpperCase():"DEUTSCHE ZEIT";
 }
 function animate(){update();requestAnimationFrame(animate)}
 animate();
-
-function openPremium(){$("premiumOverlay").classList.add("show")}
-function openLogin(){
- closeModal("premiumOverlay");
- $("loginMessage").textContent="";
- $("username").value="";
- $("password").value="";
- $("loginOverlay").classList.add("show");
+function openPremium(){
+$("premiumMessage").textContent=localStorage.getItem("deutschlandUhrPremium")==="true"?"✓ Premium ist bereits freigeschaltet!":"";
+$("premiumOverlay").classList.add("show");
 }
 function closeModal(id){$(id).classList.remove("show")}
 function outsideClose(e,id){if(e.target.id===id)closeModal(id)}
-function paymentInfo(){
- alert("PayPal ist noch nicht verbunden. Es wurde keine Zahlung ausgelöst.");
-}
-function developerLogin(){
- $("loginMessage").textContent=
- "Die sichere Entwickler-Anmeldung ist noch nicht eingerichtet. Bitte zuerst einen geschützten Server verbinden.";
+function paymentInfo(){alert("PayPal ist noch nicht verbunden. Es wurde keine Zahlung ausgelöst.")}
+function unlockPremium(){
+$("premiumMessage").textContent="✓ Sie haben erfolgreich Premium freigeschaltet!";
+localStorage.setItem("deutschlandUhrPremium","true");
 }
 </script>
 </body>
