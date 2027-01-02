@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="de">
 <head>
@@ -16,6 +15,17 @@ body{margin:0;padding:20px;min-height:100vh;color:#f4f6ff;font-family:Inter,Aria
 .app{width:min(100%,950px);margin:auto}
 header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;gap:12px}
 .brand{font-size:20px;font-weight:800}
+.brand-title{display:inline-block;transition:filter .3s ease}
+/* Rainbow-Schriftzug oben links – nur mit Premium */
+body.premium-ui .brand-title{
+ background:linear-gradient(90deg,#ff3030,#ff9b35,#ffe44d,#42e879,#36cfff,#7775ff,#e64cff,#ff3030);
+ background-size:300% 100%;
+ background-clip:text;-webkit-background-clip:text;
+ color:transparent;-webkit-text-fill-color:transparent;
+ animation:brandRainbow 5s linear infinite;
+ filter:drop-shadow(0 0 5px #8b65ff80) drop-shadow(0 0 12px #4c9aff55);
+}
+@keyframes brandRainbow{from{background-position:0% 50%}to{background-position:300% 50%}}
 .brand small{display:block;color:#91a2bd;font-size:10px;letter-spacing:3px;margin-top:5px}
 button{cursor:pointer;font:inherit}
 .premium-pill{border:1px solid #f5d58b88;border-radius:30px;padding:12px 19px;color:#ffe4a3;font-weight:800;background:linear-gradient(135deg,#59421b,#b88b38,#59421b);box-shadow:0 0 25px #e8bd6820}
@@ -162,7 +172,7 @@ body.premium-ui .panel{border-color:#e8bd6845;box-shadow:0 20px 70px #0006,0 0 2
 <body>
 <div class="app">
 <header>
- <div class="brand">◷ Deutschland-Uhr<small>PRECISION TIME</small></div>
+ <div class="brand"><span class="brand-title">◷ Deutschland-Uhr</span><small>PRECISION TIME</small></div>
  <button class="premium-pill" onclick="openPremium()" id="premiumStatus">✦ PREMIUM</button>
 </header>
 <nav class="nav">
